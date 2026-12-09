@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area Camping - HeyaCamp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles/ca.css"> <!-- Pakai CSS Navbar milikmu -->
+    <!-- Library Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="https://i.pinimg.com/736x/63/f7/b9/63f7b9e05066366fc3a65f4c3ae9eebd.jpg" alt="Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
+            <li><a href="katalog.html"><i class="fa-solid fa-campground"></i> Sewa Alat</a></li>
+            <li><a href="boking.html"><i class="fa-solid fa-mountain"></i> Alat Yang Sedang Disewa</a></li>
+            <li><a href="lokasi.html"><i class="fa-solid fa-map-location-dot"></i> Lokasi</a></li>
+            <li><a href="cara sewa.html"><i class="fa-solid fa-book-open"></i> Cara Sewa</a></li>
+            <li><a href="komunitas.html"><i class="fa-regular fa-user"></i> Komunitas</a></li>
+            <li>
+                <a href="ca.html" style="color: #ed8805;">
+                    <i class="fa-solid fa-tent"></i> 
+                    <span class="text-stack"><span>Camp</span><span>Area</span></span>
+                </a>
+            </li>
+            <li><a href="ak.html"><i class="fa-regular fa-calendar"></i> Acara</a></li>
+            <li><a href="nonton.html"><i class="fa-regular fa-circle-play"></i> Nonton</a></li>
+        </ul>
+    </nav>
+     <div class="mobile-nav">
+    <a href="../index.html" class="mobile-nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Beranda</span>
+    </a>
+    <a href="katalog.html" class="mobile-nav-item">
+        <i class="fa-solid fa-campground"></i>
+        <span>Sewa</span>
+    </a>
+    <a href="komunitas.html" class="mobile-nav-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Komunitas</span>
+    </a>
+    <a href="aktivitas.html" class="mobile-nav-item">
+        <i class="fa-solid fa-wave-square"></i>
+        <span>Aktivitas</span>
+    </a>
+    <a href="ca.html" class="mobile-nav-item active">
+        <i class="fa-solid fa-tent"></i>
+        <span>Area</span>
+    </a>
+</div>
+
+    <main class="container">
+        <!-- Header -->
+        <div class="header-section">
+            <div class="header-title">
+                <h1>Area <span>Camping</span></h1>
+                <p>Jelajahi berbagai area camping dengan fasilitas lengkap</p>
+            </div>
+            <!-- Tombol ini diarahkan ke form yang baru kita buat -->
+            <a href="f.ca.html" class="btn-add-camp">
+                <i class="fa-solid fa-plus"></i> Tambah Camp Area
+            </a>
+        </div>
+
+        <!-- Search Bar & Filter -->
+<div class="search-container">
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass" style="color:#94a3b8;"></i>
+        <input type="text" id="searchInput" placeholder="Cari lokasi camping..." oninput="filterCamps()">
+    </div>
+    <div class="divider"></div>
+    <div class="filter-box">
+        <i class="fa-solid fa-filter" style="color:#94a3b8;"></i>
+        <select id="regionFilter" onchange="filterCamps()" style="border: none; outline: none; font-weight: 600; color: #0f172a; cursor: pointer; font-family: inherit; background: transparent;">
+            <option value="Semua">Semua Daerah</option>
+            <option value="Jawa Barat">Jawa Barat</option>
+            <option value="Jawa Tengah">Jawa Tengah</option>
+            <option value="Jawa Timur">Jawa Timur</option>
+            <option value="Luar Pulau">Luar Pulau</option>
+        </select>
+    </div>
+</div>
+
+        <!-- GRID LOKASI CAMPING -->
+        <div id="campGrid" class="camp-grid">
+            <p style="color: #94a3b8; grid-column: 1 / -1; text-align: center;">Memuat data dari database...</p>
+        </div>
+
+    </main>
+
+    <script>
+     let allCamps = []; // Simpan semua data di sini
+
+// 1. Konfigurasi Supabase
+const supabaseUrl = 'https://thksrgevzinamnbhdrqz.supabase.co'; 
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRoa3NyZ2V2emluYW1uYmhkcnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2NDg5MjYsImV4cCI6MjA5NDIyNDkyNn0.VnAlU6B-ZXMta1cbB9scN2eBQbCkabg_98mJCw5j9ek'; 
+const { createClient } = supabase;
+const _supabase = createClient(supabaseUrl, supabaseKey);
+
+const iconMap = {
+    'Wifi': '<i class="fa-solid fa-wifi"></i>',
+    'Parkir': '<i class="fa-solid fa-car"></i>',
+    'Kantin': '<i class="fa-solid fa-mug-hot"></i>',
+    'Sewa Tenda': '<i class="fa-solid fa-tent"></i>',
+    'Pusat Info': '<i class="fa-solid fa-circle-info"></i>',
+    'Toilet': '<i class="fa-solid fa-toilet-paper"></i>'
+};
+
+async function loadCampAreas() {
+    try {
+        const { data: camps, error } = await _supabase
+            .from('CampArea')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+        if (error) throw error;
+        allCamps = camps; // Masukkan ke variabel global
+        renderCamps(allCamps); // Tampilkan semua
+    } catch (err) {
+        console.error("Gagal memuat data:", err);
+        document.getElementById('campGrid').innerHTML = '<p style="color: #ef4444; text-align: center;">Gagal memuat data.</p>';
+    }
+}
+
+// Fungsi untuk memfilter data berdasarkan Search Input dan Dropdown Region
+function filterCamps() {
+    const searchText = document.getElementById('searchInput').value.toLowerCase();
+    const regionValue = document.getElementById('regionFilter').value;
+
+    const filtered = allCamps.filter(camp => {
+        const matchSearch = camp.name.toLowerCase().includes(searchText);
+        const matchRegion = (regionValue === "Semua") || (camp.region === regionValue);
+        return matchSearch && matchRegion;
+    });
+
+    renderCamps(filtered);
+}
+
+// Fungsi untuk mencetak kartu ke HTML
+function renderCamps(data) {
+    const grid = document.getElementById('campGrid');
+    if (data.length === 0) {
+        grid.innerHTML = '<p style="color: #94a3b8; grid-column: 1 / -1; text-align: center; padding: 50px 0;">Tidak ada lokasi yang cocok.</p>';
+        return;
+    }
+
+    let html = '';
+    data.forEach(camp => {
+        const priceFormatted = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(camp.price);
+        
+        let facilitiesHtml = '';
+        if (camp.facilities) {
+            const facArray = camp.facilities.split(', ');
+            facArray.slice(0, 3).forEach(fac => {
+                const iconStr = iconMap[fac] || '<i class="fa-solid fa-check"></i>';
+                facilitiesHtml += `<div class="fac-icon" title="${fac}">${iconStr}</div>`;
+            });
+            if (facArray.length > 3) {
+                facilitiesHtml += `<div class="fac-icon" style="color: #1e293b;">+${facArray.length - 3}</div>`;
+            }
+        }
+
+        html += `
+            <a href="detail-ca.html?id=${camp.id}" class="camp-card">
+                <div class="card-img-wrapper">
+                    <img src="${camp.photo1}" class="card-img" alt="Cover Camp">
+                    <div class="price-tag">${priceFormatted}</div>
+                    <div class="location-tag">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>${camp.location}</span>
+                    </div>
+                    <div class="fac-container">${facilitiesHtml}</div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">${camp.name}</h3>
+                </div>
+            </a>`;
+    });
+    grid.innerHTML = html;
+}
+
+window.onload = loadCampAreas;
+    </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Booking - Monitoring</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles/coba.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="https://i.pinimg.com/736x/63/f7/b9/63f7b9e05066366fc3a65f4c3ae9eebd.jpg" alt="Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
+            <li><a href="katalog.html"><i class="fa-solid fa-campground"></i> Sewa Alat</a></li>
+            <li><a href="boking.html"><i class="fa-solid fa-mountain"></i> Alat Yang Sedang Disewa</a></li>
+            <li><a href="lokasi.html"><i class="fa-solid fa-map-location-dot"></i> Lokasi</a></li>
+            <li><a href="cara sewa.html"><i class="fa-solid fa-book-open"></i> Cara Sewa</a></li>
+            <li><a href="komunitas.html"><i class="fa-regular fa-user"></i> Komunitas</a></li>
+            <li>
+                <a href="ca.html">
+                    <i class="fa-solid fa-tent"></i> 
+                    <span class="text-stack"><span>Camp</span><span>Area</span></span>
+                </a>
+            </li>
+            <li><a href="ak.html"><i class="fa-regular fa-calendar"></i> Acara</a></li>
+            <li><a href="nonton.html"><i class="fa-regular fa-circle-play"></i> Nonton</a></li>
+        </ul>
+    </nav>
+
+    <div class="mobile-nav">
+        <a href="../index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+        <a href="katalog.html" class="mobile-nav-item"><i class="fa-solid fa-campground"></i><span>Sewa</span></a>
+        <a href="komunitas.html" class="mobile-nav-item"><i class="fa-regular fa-user"></i><span>Komunitas</span></a>
+        <a href="aktivitas.html" class="mobile-nav-item"><i class="fa-solid fa-wave-square"></i><span>Aktivitas</span></a>
+        <a href="ca.html" class="mobile-nav-item"><i class="fa-solid fa-tent"></i><span>Area</span></a>
+    </div>
+
+    <main class="container">
+        <div class="card">
+            <h2><i class="fa-solid fa-clock-rotate-left"></i> Monitoring Sewa Real-time</h2>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Penyewa</th>
+                            <th>Alat & Jumlah</th>
+                            <th>Tanggal Sewa</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingTable">
+                        <tr><td colspan="4" style="text-align:center;">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 1. Konfigurasi Supabase
+        const supabaseUrl = 'https://thksrgevzinamnbhdrqz.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRoa3NyZ2V2emluYW1uYmhkcnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2NDg5MjYsImV4cCI6MjA5NDIyNDkyNn0.VnAlU6B-ZXMta1cbB9scN2eBQbCkabg_98mJCw5j9ek'; 
+        const { createClient } = supabase;
+        const _supabase = createClient(supabaseUrl, supabaseKey);
+
+        // 2. Fungsi Sensor Nama (Privasi)
+        function samarkanNama(nama) {
+            if (!nama) return 'Penyewa';
+            return nama.split(' ').map(kata => {
+                if (kata.length <= 2) return kata; // Biarkan jika kata terlalu pendek
+                return kata.substring(0, 2) + '*'.repeat(kata.length - 2);
+            }).join(' ');
+        }
+
+        // 3. Fungsi Ambil Data Pesanan dari VIEW
+        async function muatDataBooking() {
+            const tbody = document.getElementById('bookingTable');
+            
+            try {
+                // PERHATIAN: Ambil data dari view_status_sewa, BUKAN dari Pesanan
+                const { data: Pesanan, error } = await _supabase
+                    .from('view_status_sewa')
+                    .select('*')
+                    .order('id', { ascending: false });
+
+                if (error) throw error;
+
+                if (!Pesanan || Pesanan.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Belum ada pesanan masuk.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = ''; 
+
+                Pesanan.forEach(item => {
+                    const items = item.item_disewa || [];
+                    
+                    const rincianAlat = items.map(alat => 
+                        `${alat.nama} <strong>(x${alat.jumlah})</strong>`
+                    ).join('<br>');
+
+                    // Menerapkan sensor pada nama penyewa
+                    const namaAman = samarkanNama(item.nama_penyewa);
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>
+                            <strong>${namaAman}</strong>
+                        </td>
+                        <td>${rincianAlat}</td>
+                        <td>${item.tanggal_sewa}</td>
+                        <td>
+                            <span class="status-badge ${item.status === 'Selesai' ? 'status-selesai' : 'status-konfirmasi'}">
+                                ${item.status || 'Menunggu'}
+                            </span>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+            } catch (err) {
+                console.error("Detail Error:", err);
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:red;">Gagal memuat data: ' + err.message + '</td></tr>';
+            }
+        }
+
+        window.onload = muatDataBooking;
+    </script>
+</body>
+</html>

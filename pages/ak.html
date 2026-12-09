@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acara Komunitas - HeyaCamp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles/ak.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+     <nav class="navbar">
+        <div class="nav-logo">
+            <img src="https://i.pinimg.com/736x/63/f7/b9/63f7b9e05066366fc3a65f4c3ae9eebd.jpg" alt="Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
+            <li><a href="katalog.html"><i class="fa-solid fa-campground"></i> Sewa Alat</a></li>
+            <li><a href="boking.html"><i class="fa-solid fa-mountain"></i> Alat Yang Sedang Disewa</a></li>
+            <li><a href="lokasi.html"><i class="fa-solid fa-map-location-dot"></i> Lokasi</a></li>
+            <li><a href="cara sewa.html"><i class="fa-solid fa-book-open"></i> Cara Sewa</a></li>
+            <li><a href="komunitas.html"><i class="fa-regular fa-user"></i> Komunitas</a></li>
+            <li>
+                <a href="ca.html">
+                    <i class="fa-solid fa-tent"></i> 
+                    <span class="text-stack"><span>Camp</span><span>Area</span></span>
+                </a>
+            </li>
+            <li><a href="ak.html"><i class="fa-regular fa-calendar"></i> Acara</a></li>
+            <li><a href="nonton.html"><i class="fa-regular fa-circle-play"></i> Nonton</a></li>
+        </ul>
+    </nav>
+    
+    <div class="mobile-nav">
+        <a href="../index.html" class="mobile-nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="katalog.html" class="mobile-nav-item">
+            <i class="fa-solid fa-campground"></i>
+            <span>Sewa</span>
+        </a>
+        <a href="komunitas.html" class="mobile-nav-item">
+            <i class="fa-regular fa-user"></i>
+            <span>Komunitas</span>
+        </a>
+        <a href="ak.html" class="mobile-nav-item active">
+            <i class="fa-solid fa-compass"></i>
+            <span>Aktivitas</span>
+        </a>
+        <a href="ca.html" class="mobile-nav-item">
+            <i class="fa-solid fa-tent"></i>
+            <span>Area</span>
+        </a>
+    </div>
+
+    <main class="container">
+        <div class="header-section">
+            <h1>Acara <span>Komunitas</span></h1>
+            <p>Ikuti keseruan kegiatan outdoor</p>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass" style="color:#94a3b8;"></i>
+                <input type="text" id="inputCari" placeholder="Cari event seru..." oninput="filterSistemEvent()">
+            </div>
+            <div class="divider"></div>
+            <div class="filter-box" style="display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-filter" style="color:#94a3b8;"></i>
+                <select class="filter-select" id="selectFilterProvinsi" onchange="filterSistemEvent()">
+                    <option value="Semua">Semua Lokasi</option>
+                    <option value="Jawa Barat">Jawa Barat</option>
+                    <option value="Jawa Tengah">Jawa Tengah</option>
+                    <option value="Jawa Timur">Jawa Timur</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="status-toggle" style="display: flex; justify-content: center; gap: 15px; margin-bottom: 30px;">
+            <button class="toggle-btn active" id="tabMendatang" onclick="switchTab('Mendatang')">
+                <i class="fa-regular fa-clock"></i> Mendatang
+            </button>
+            <button class="toggle-btn" id="tabSelesai" onclick="switchTab('Selesai')">
+                <i class="fa-solid fa-history"></i> Selesai
+            </button>
+        </div>
+
+        <div id="eventList"></div>
+    </main>
+
+    <div id="modalEvent" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.6); align-items:center; justify-content:center; backdrop-filter: blur(4px); overflow-y: auto; padding: 20px 0;">
+        <div style="background:white; padding:30px; border-radius:24px; width:90%; max-width:550px; box-shadow: 0 20px 25px rgba(0,0,0,0.15); box-sizing: border-box; margin: auto;">
+            <h2 style="margin-top:0; color:#1e293b; font-weight:800; font-size: 22px;">Buat Event Outdoor Baru ⛺</h2>
+            <form id="formBuatEvent" style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <label style="display:block; margin-bottom:4px; font-weight:600; font-size:14px;">Nama Event / Kegiatan</label>
+                    <input type="text" id="eventTitle" placeholder="Contoh: Fun Camp Sikunir" maxlength="100" style="width:100%; padding:10px; border:1px solid #e2e8f0; border-radius:8px; box-sizing:border-box;" required>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label style="display:block; margin-bottom:4px; font-weight:600; font-size:14px;">Kategori</label>
+                        <select id="eventCategory" style="width:100%; padding:10px; border:1px solid #e2e8f0; border-radius:8px; box-sizing:border-box;">
+                            <option value="Camp Bareng">Camp Bareng</option>
+                            <option value="Hiking">Hiking</option>
+                            <option value="Penanaman">Penanaman</option>
+                            <option value="Aksi Sosial">Aksi Sosial</option>
+                            <option value="Bersepeda">Bersepeda</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:4px; font-weight:600; font-size:14px;">Tanggal Main</label>
+                        <input type="date" id="eventDate" style="width:100%; padding:10px; border:1px solid #e2e8f0; border-radius:8px; box-sizing:border-box;" required>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label style="display:block; margin-bottom:4px; font-weight:600; font-size:14px;">Wilayah Provinsi</label>
+                        <select id="eventProvinsi" style="width:100%; padding:10px; border:1px solid #e2e8f0; border-radius:8px; box-sizing:border-box;">
+                            <option value="Jawa Tengah">Jawa Tengah</option>
+                            <option value="Jawa Barat">Jawa Barat</option>
+                            <option value="Jawa Timur">Jawa Timur</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:4px; font-weight:600; font-size:14px;">Detail Alamat / Lokasi Camp</label>
+                        <input type="text" id="eventLocation" placeholder="Contoh: Pantai Ketawang, Purworejo" maxlength="150" style="width:100%; padding:10px; border:1px solid #e2e8f0; border-radius:8px; box-sizing:border-box;" required>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label style="display:block; margin-bottom:4px; font-weight:600; font-size:14px;">Kapasitas (Kuota)</label>
+                        <input type="text" id="eventQuota" placeholder="Contoh: 24 Peserta" maxlength="50" style="width:100%; padding:10px; border:1px solid #e2e8f0; border-radius:8px; box-sizing:border-box;" required>
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:4px; font-weight:600; font-size:14px;">Harga Tiket (HTM)</label>
+                        <input type="text" id="eventPrice" placeholder="Contoh: Rp 25.000" maxlength="50" style="width:100%; padding:10px; border:1px solid #e2e8f0; border-radius:8px; box-sizing:border-box;" required>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label style="display:block; margin-bottom:4px; font-weight:600; font-size:14px;">Jam Main / Jam Kumpul</label>
+                        <input type="text" id="eventTime" placeholder="Contoh: 16:00 WIB" maxlength="50" style="width:100%; padding:10px; border:1px solid #e2e8f0; border-radius:8px; box-sizing:border-box;" required>
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:4px; font-weight:600; font-size:14px;">URL Link Foto Cover</label>
+                        <input type="url" id="eventPhoto" placeholder="https://..." style="width:100%; padding:10px; border:1px solid #e2e8f0; border-radius:8px; box-sizing:border-box;">
+                    </div>
+                </div>
+
+                <div>
+                    <label style="display:block; margin-bottom:4px; font-weight:600; font-size:14px;">Deskripsi Lengkap Kegiatan</label>
+                    <textarea id="eventDescription" rows="4" maxlength="1000" placeholder="Tulis rincian acara, perlengkapan bawaan, ketetapan HTM, dll..." style="width:100%; padding:10px; border:1px solid #e2e8f0; border-radius:8px; box-sizing:border-box; font-family:inherit; resize:vertical;" required></textarea>
+                </div>
+
+                <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px;">
+                    <button type="button" onclick="tutupModalEvent()" style="padding:10px 20px; border-radius:8px; border:none; background:#f1f5f9; font-weight:600; cursor:pointer;">Batal</button>
+                    <button type="submit" style="padding:10px 20px; border-radius:8px; border:none; background:#ed8805; color:white; font-weight:600; cursor:pointer;">Publish Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const supabaseUrl = 'https://thksrgevzinamnbhdrqz.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRoa3NyZ2V2emluYW1uYmhkcnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2NDg5MjYsImV4cCI6MjA5NDIyNDkyNn0.VnAlU6B-ZXMta1cbB9scN2eBQbCkabg_98mJCw5j9ek'; 
+        const { createClient } = supabase;
+        const _supabase = createClient(supabaseUrl, supabaseKey);
+
+        let semuaDataEvent = [];
+        let tabAktif = 'Mendatang';
+
+        // PERBAIKAN 1: Fungsi untuk membersihkan teks dari karakter berbahaya (Anti-XSS)
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, function(tag) {
+                const charsToReplace = {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                };
+                return charsToReplace[tag] || tag;
+            });
+        }
+
+        async function ambilSistemEvent() {
+            const container = document.getElementById('eventList');
+            container.innerHTML = `<p style="text-align:center; color:#94a3b8; padding:40px 0;"><i class="fa-solid fa-spinner fa-spin"></i> Sinkronisasi Event...</p>`;
+            
+            try {
+                const { data, error } = await _supabase
+                    .from('Events') 
+                    .select('*')
+                    .order('event_date', { ascending: true });
+
+                if (error) throw error;
+                semuaDataEvent = data || [];
+                renderSistemEvent();
+            } catch (err) {
+                console.warn("Gagal fetch Supabase:", err.message);
+                semuaDataEvent = [];
+                renderSistemEvent();
+            }
+        }
+
+        function renderSistemEvent(dataDisaring = null) {
+            const container = document.getElementById('eventList');
+            const targetData = dataDisaring || semuaDataEvent;
+            const hariIni = new Date().toLocaleDateString('en-CA'); 
+            
+            const eventTersaring = targetData.filter(ev => {
+                // Pastikan ev.event_date valid sebelum perbandingan
+                const dateValid = ev.event_date || '1970-01-01'; 
+                const cocokTab = tabAktif === 'Mendatang' ? (dateValid >= hariIni) : (dateValid < hariIni);
+                return cocokTab;
+            });
+
+            if (eventTersaring.length === 0) {
+                if (tabAktif === 'Mendatang') {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="icon-clock"><i class="fa-regular fa-clock"></i></div>
+                            <h2>Belum ada event mendatang.</h2>
+                            <p>Jadilah yang pertama membuat event!</p>
+                            <button onclick="bukaModalEvent()" style="background:#ed8805; color:white; border:none; padding:12px 25px; border-radius:30px; font-weight:800; margin-top:15px; cursor:pointer; box-shadow:0 4px 10px rgba(237,136,5,0.2);"><i class="fa-solid fa-plus"></i> Buat Event Sekarang</button>
+                        </div>`;
+                } else {
+                    container.innerHTML = `
+                        <div style="text-align:center; color:#94a3b8; padding:80px 0;">
+                            <i class="fa-solid fa-box-open" style="font-size:40px; margin-bottom:15px;"></i>
+                            <p>Belum ada rekaman sejarah event yang diselesaikan.</p>
+                        </div>`;
+                }
+                return;
+            }
+
+            let htmlGrid = `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; margin-bottom:20px;">
+                    <h3 style="color:#1e293b; font-weight:800; margin:0;">Daftar Kegiatan (${escapeHTML(eventTersaring.length.toString())})</h3>
+                    ${tabAktif === 'Mendatang' ? '<button onclick="bukaModalEvent()" style="background:#ed8805; color:white; border:none; padding:8px 16px; border-radius:8px; font-weight:700; cursor:pointer; font-size:13px; box-shadow:0 4px 10px rgba(237,136,5,0.15);"><i class="fa-solid fa-plus"></i> Tambah Event</button>' : ''}
+                </div>
+                <div class="event-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+            `;
+
+            eventTersaring.forEach(ev => {
+                // PERBAIKAN 2: Bungkus semua output data dari database dengan escapeHTML
+                const safeId = escapeHTML(ev.id);
+                const safeTitle = escapeHTML(ev.title);
+                const safeCategory = escapeHTML(ev.category || 'Outdoor');
+                const safeLocation = escapeHTML(ev.location);
+                
+                // Validasi gambar fallback aman
+                let safeImage = ev.photo_url ? escapeHTML(ev.photo_url) : 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=500';
+                if (!safeImage.startsWith('http://') && !safeImage.startsWith('https://')) {
+                    safeImage = 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=500';
+                }
+
+                // Proteksi jika tanggal error
+                let tglFormat = '-';
+                if(ev.event_date) {
+                    try {
+                        tglFormat = new Date(ev.event_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+                    } catch(e) {}
+                }
+                const safeDate = escapeHTML(tglFormat);
+                
+                let badgeStyle = "background:#fef3c7; color:#d97706;"; 
+                if (safeCategory === 'Aksi Sosial') badgeStyle = "background:#fee2e2; color:#991b1b;"; 
+                if (safeCategory === 'Hiking') badgeStyle = "background:#e0f2fe; color:#0369a1;"; 
+                if (safeCategory === 'Penanaman') badgeStyle = "background:#dcfce7; color:#166534;"; 
+                if (safeCategory === 'Bersepeda') badgeStyle = "background:#fae8ff; color:#a21caf;"; 
+
+                htmlGrid += `
+                    <div class="event-card" style="background: white; border: 1px solid #f1f5f9; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.02); display:flex; flex-direction:column; justify-content:space-between;">
+                        <div>
+                            <img src="${safeImage}" style="width: 100%; height: 180px; object-fit: cover;">
+                            <div style="padding: 20px;">
+                                <span style="${badgeStyle} padding: 4px 10px; border-radius: 50px; font-size: 11px; font-weight: 700; text-transform: uppercase;">${safeCategory}</span>
+                                <h4 style="margin: 10px 0 5px 0; font-size: 18px; color: #1e293b; font-weight: 800;">${safeTitle}</h4>
+                                <p style="color: #64748b; font-size: 13px; margin: 0 0 15px 0;"><i class="fa-solid fa-location-dot" style="color: #ef4444;"></i> ${safeLocation}</p>
+                            </div>
+                        </div>
+                        <div style="padding: 0 20px 20px 20px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 15px;">
+                                <span style="font-size: 13px; color: #94a3b8; font-weight: 600;"><i class="fa-regular fa-calendar"></i> ${safeDate}</span>
+                                <a href="detail-event.html?id=${safeId}" style="color: #ed8805; text-decoration: none; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 4px;">
+                                    Ikut <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            htmlGrid += `</div>`;
+            container.innerHTML = htmlGrid;
+        }
+
+        function filterSistemEvent() {
+            // Escape input filter agar aman
+            const kataKunci = escapeHTML(document.getElementById('inputCari').value.toLowerCase());
+            const filterProv = escapeHTML(document.getElementById('selectFilterProvinsi').value);
+
+            const hasilSaring = semuaDataEvent.filter(ev => {
+                const safeTitle = (ev.title || '').toLowerCase();
+                const safeLoc = (ev.location || '').toLowerCase();
+                const cocokNama = safeTitle.includes(kataKunci) || safeLoc.includes(kataKunci);
+                const cocokProv = filterProv === 'Semua' || ev.provinsi === filterProv;
+                return cocokNama && cocokProv;
+            });
+
+            renderSistemEvent(hasilSaring);
+        }
+
+        function switchTab(pilihanTab) {
+            tabAktif = pilihanTab;
+            document.getElementById('tabMendatang').classList.toggle('active', pilihanTab === 'Mendatang');
+            document.getElementById('tabSelesai').classList.toggle('active', pilihanTab === 'Selesai');
+            renderSistemEvent(); 
+        }
+
+        document.getElementById('formBuatEvent').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // PERBAIKAN 3: Trim dan ambil value
+            const judul = document.getElementById('eventTitle').value.trim();
+            const kategori = document.getElementById('eventCategory').value.trim();
+            const prov = document.getElementById('eventProvinsi').value.trim();
+            const tgl = document.getElementById('eventDate').value.trim();
+            const lokasi = document.getElementById('eventLocation').value.trim();
+            const kuota = document.getElementById('eventQuota').value.trim();
+            const harga = document.getElementById('eventPrice').value.trim();
+            const jam = document.getElementById('eventTime').value.trim();
+            const foto = document.getElementById('eventPhoto').value.trim();
+            const deskripsi = document.getElementById('eventDescription').value.trim();
+
+            // Validasi Input Lanjutan (Mencegah input spam / blank)
+            if(!judul || !tgl || !lokasi || !deskripsi) {
+                return alert("Mohon lengkapi semua data wajib!");
+            }
+
+            if(foto && !foto.startsWith('http://') && !foto.startsWith('https://')) {
+                return alert("URL foto tidak valid. Pastikan diawali dengan http:// atau https://");
+            }
+
+            try {
+                // Tombol di-disable sementara saat request agar tidak dobel submit
+                const btnSubmit = this.querySelector('button[type="submit"]');
+                btnSubmit.disabled = true;
+                btnSubmit.innerText = 'Memproses...';
+
+                const { error } = await _supabase
+                    .from('Events')
+                    .insert([{
+                        title: judul, category: kategori, provinsi: prov,
+                        event_date: tgl, location: lokasi, quota: kuota,
+                        price: harga, event_time: jam, photo_url: foto, description: deskripsi
+                    }]);
+
+                if (error) throw error;
+                
+                alert("Selamat! Event komunitasmu berhasil dipublikasikan.");
+                tutupModalEvent();
+                document.getElementById('formBuatEvent').reset();
+                ambilSistemEvent(); 
+
+            } catch (err) {
+                alert("Gagal memposting event: " + err.message);
+            } finally {
+                // Kembalikan tombol ke kondisi semula
+                const btnSubmit = this.querySelector('button[type="submit"]');
+                btnSubmit.disabled = false;
+                btnSubmit.innerText = 'Publish Event';
+            }
+        });
+
+        function bukaModalEvent() { document.getElementById('modalEvent').style.display = 'flex'; }
+        function tutupModalEvent() { document.getElementById('modalEvent').style.display = 'none'; }
+
+        window.onload = ambilSistemEvent;
+    </script>
+</body>
+</html>
