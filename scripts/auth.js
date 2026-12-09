@@ -5,7 +5,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-const isAuthPage = /\/(login|register)\.html$/.test(window.location.pathname);
+const isAuthPage = /\/(login|register)(\.html)?$/.test(window.location.pathname);
 
 function getRedirectTarget() {
   const params = new URLSearchParams(window.location.search);
@@ -18,16 +18,7 @@ function getRedirectTarget() {
       }
     } catch (_) {}
   }
-  return '../index.html';
-}
-
-// Jika sudah login dan membuka login.html / register.html, langsung alihkan
-if (isAuthPage) {
-  supabase.auth.getSession().then(({ data: { session } }) => {
-    if (session) {
-      window.location.replace(getRedirectTarget());
-    }
-  });
+  return new URL('../index.html', window.location.href).href;
 }
 
 const alertBox = document.getElementById('auth-alert');
@@ -39,7 +30,25 @@ function showAlert(message, type = 'error') {
   alertBox.hidden = false;
 }
 
-// Toggle Lihat / Sembunyikan Kata Sandi
+// Jika user sudah login (atau baru saja klik link konfirmasi email), alihkan ke halaman utama
+if (isAuthPage) {
+  supabase.auth.getSession().then(({ data: { session } }) => {
+    if (session) {
+      window.location.replace(getRedirectTarget());
+    }
+  });
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_IN' && session) {
+      showAlert('Akun aktif! Mengarahkan ke Basecamp...', 'success');
+      setTimeout(() => {
+        window.location.replace(getRedirectTarget());
+      }, 700);
+    }
+  });
+}
+
+// Toggle Lihat / Sembunyikan Kata Sandi (mendukung login.html & register.html)
 document.querySelectorAll('.toggle-pw').forEach((btn) => {
   btn.addEventListener('click', () => {
     const targetId = btn.getAttribute('data-target') || 'password';
@@ -58,7 +67,7 @@ document.querySelectorAll('.toggle-pw').forEach((btn) => {
 const loginForm = document.getElementById('login-form');
 loginForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  alertBox.hidden = true;
+  if (alertBox) alertBox.hidden = true;
 
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
@@ -81,11 +90,13 @@ loginForm?.addEventListener('submit', async (e) => {
       window.location.replace(getRedirectTarget());
     }, 700);
   } catch (err) {
-    showAlert(
-      err.message === 'Invalid login credentials'
-        ? 'Email atau kata sandi belum cocok.'
-        : err.message
-    );
+    let pesan = err.message;
+    if (err.message === 'Invalid login credentials') {
+      pesan = 'Email atau kata sandi salah (atau akun belum terdaftar).';
+    } else if (err.message === 'Email not confirmed') {
+      pesan = 'Email belum dikonfirmasi. Cek inbox emailmu atau matikan Confirm Email di Supabase.';
+    }
+    showAlert(pesan);
   } finally {
     submitBtn.disabled = false;
     submitBtn.querySelector('.btn-text').textContent = 'Masuk ke Basecamp';
@@ -99,6 +110,7 @@ const registerForm = document.getElementById('register-form');
 const regNamaInput = document.getElementById('reg-nama');
 const regWaInput = document.getElementById('reg-wa');
 
+// Filter karakter agar sesuai aturan validasi form di katalog.html
 regNamaInput?.addEventListener('input', () => {
   regNamaInput.value = regNamaInput.value.replace(/[^a-zA-Z\s]/g, '');
 });
@@ -108,7 +120,7 @@ regWaInput?.addEventListener('input', () => {
 
 registerForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  alertBox.hidden = true;
+  if (alertBox) alertBox.hidden = true;
 
   const nama = regNamaInput.value.trim();
   const noWa = regWaInput.value.trim();
@@ -134,10 +146,13 @@ registerForm?.addEventListener('submit', async (e) => {
   submitBtn.querySelector('.btn-text').textContent = 'Mendirikan tenda...';
 
   try {
+    const loginRedirectUrl = new URL('./login.html', window.location.href).href;
+
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
+        emailRedirectTo: loginRedirectUrl,
         data: {
           nama_lengkap: nama,
           no_whatsapp: noWa
@@ -153,7 +168,7 @@ registerForm?.addEventListener('submit', async (e) => {
         window.location.replace(getRedirectTarget());
       }, 800);
     } else {
-      showAlert('Pendaftaran berhasil! Cek kotak masuk emailmu untuk konfirmasi akun sebelum login.', 'success');
+      showAlert('Pendaftaran berhasil! Cek kotak masuk (atau folder Spam) emailmu lalu klik link konfirmasi.', 'success');
       registerForm.reset();
     }
   } catch (err) {
@@ -185,8 +200,9 @@ document.getElementById('forgot-password-btn')?.addEventListener('click', async 
     showAlert('Masukkan alamat emailmu di kolom email dulu untuk reset sandi.');
     return;
   }
+  const resetRedirectUrl = new URL('./login.html', window.location.href).href;
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${window.location.origin}/pages/login.html`
+    redirectTo: resetRedirectUrl
   });
   if (error) showAlert(error.message);
   else showAlert('Link reset kata sandi sudah dikirim ke emailmu.', 'success');
