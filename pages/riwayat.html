@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riwayat Sewa — HeyaCamp</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../styles/katalog.css" />
+  <style>
+    .riwayat-header {
+      margin-top: 24px;
+      padding: 20px;
+      background: linear-gradient(135deg, #172e34 0%, #27473e 100%);
+      color: #faf6ee;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .riwayat-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+    }
+    .riwayat-header p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #d6e4df;
+    }
+    .riwayat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 20px 0 90px;
+    }
+    .order-card {
+      background: #faf6ee;
+      border: 1.5px solid #e5dcc8;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed #d6cbb5;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .order-date {
+      font-weight: 700;
+      color: #1b2a24;
+      font-size: 0.95rem;
+    }
+    .order-badge {
+      background: rgba(224, 109, 59, 0.14);
+      color: #c45527;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .order-items {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+    .order-items li {
+      display: flex;
+      justify-content: space-between;
+    }
+    .order-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid #e5dcc8;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .order-total {
+      font-weight: 700;
+      color: #e06d3b;
+      font-size: 1rem;
+    }
+    .btn-wa-ulang {
+      background: #1e5631;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: #faf6ee;
+      border: 1.5px dashed #d6cbb5;
+      border-radius: 16px;
+      color: #566860;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-logo">
+      <img src="https://i.pinimg.com/736x/63/f7/b9/63f7b9e05066366fc3a65f4c3ae9eebd.jpg" alt="Logo" />
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
+      <li><a href="katalog.html"><i class="fa-solid fa-campground"></i> Sewa Alat</a></li>
+      <li><a href="boking.html"><i class="fa-solid fa-mountain"></i> Alat Yang Sedang Disewa</a></li>
+      <li><a href="lokasi.html"><i class="fa-solid fa-map-location-dot"></i> Lokasi</a></li>
+      <li><a href="cara sewa.html"><i class="fa-solid fa-book-open"></i> Cara Sewa</a></li>
+      <li><a href="komunitas.html"><i class="fa-regular fa-user"></i> Komunitas</a></li>
+      <li>
+        <a href="ca.html">
+          <i class="fa-solid fa-tent"></i>
+          <span class="text-stack"><span>Camp</span><span>Area</span></span>
+        </a>
+      </li>
+      <li><a href="ak.html"><i class="fa-regular fa-calendar"></i> Acara</a></li>
+      <li><a href="nonton.html"><i class="fa-regular fa-circle-play"></i> Nonton</a></li>
+    </ul>
+  </nav>
+
+  <div class="mobile-nav">
+    <a href="../index.html" class="mobile-nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+    <a href="katalog.html" class="mobile-nav-item"><i class="fa-solid fa-campground"></i><span>Sewa</span></a>
+    <a href="komunitas.html" class="mobile-nav-item"><i class="fa-regular fa-user"></i><span>Komunitas</span></a>
+    <a href="ak.html" class="mobile-nav-item"><i class="fa-solid fa-compass"></i><span>Aktivitas</span></a>
+    <a href="ca.html" class="mobile-nav-item"><i class="fa-solid fa-tent"></i><span>Area</span></a>
+  </div>
+
+  <div class="container">
+    <div class="riwayat-header">
+      <div>
+        <h2>⛺ Riwayat Sewa Basecamp</h2>
+        <p id="member-info">Memuat profil penyewa...</p>
+      </div>
+      <a href="katalog.html" style="background: #e06d3b; color: white; text-decoration: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;">
+        + Sewa Alat Lagi
+      </a>
+    </div>
+
+    <div id="riwayatList" class="riwayat-list">
+      <p style="text-align: center; color: #64748b;">Mengambil data riwayat pesanan...</p>
+    </div>
+  </div>
+
+  <script type="module" src="../scripts/nav-auth.js"></script>
+  <script type="module">
+    import { supabase } from '../scripts/auth.js';
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>'"]/g, (tag) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag]));
+    }
+
+    async function muatRiwayat() {
+      const { data: { user } } = await supabase.auth.getUser();
+
+      // Wajib login untuk membuka halaman riwayat
+      if (!user) {
+        window.location.href = './login.html';
+        return;
+      }
+
+      const meta = user.user_metadata || {};
+      const nama = meta.nama_lengkap || meta.full_name || user.email;
+      const noWa = meta.no_whatsapp || '';
+      document.getElementById('member-info').textContent = `${nama} • ${user.email}`;
+
+      // Ambil pesanan berdasarkan user_id (atau nomor_hp jika akun lama)
+      let query = supabase
+        .from('Pesanan')
+        .select('*')
+        .order('id', { ascending: false });
+
+      if (noWa) {
+        query = query.or(`user_id.eq.${user.id},nomor_hp.eq.${noWa}`);
+      } else {
+        query = query.eq('user_id', user.id);
+      }
+
+      const { data: pesananList, error } = await query;
+      const container = document.getElementById('riwayatList');
+
+      if (error) {
+        container.innerHTML = `<div class="empty-state">Gagal memuat riwayat: ${escapeHTML(error.message)}</div>`;
+        return;
+      }
+
+      if (!pesananList || pesananList.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">Belum ada riwayat sewa alat</p>
+            <p style="font-size: 0.88rem; margin-bottom: 16px;">Yuk pilih tenda atau perlengkapan mendaki pertamamu di katalog.</p>
+            <a href="katalog.html" style="background: #e06d3b; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 700;">Lihat Katalog Alat</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = pesananList.map((order) => {
+        const tglSewa = order.tanggal_sewa
+          ? new Date(order.tanggal_sewa).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+          : '-';
+
+        const items = Array.isArray(order.item_disewa) ? order.item_disewa : [];
+        const itemsHtml = items.map((item) => `
+          <li>
+            <span>${escapeHTML(item.nama)} (x${item.jumlah})</span>
+            <span>Rp ${Number(item.subtotal || 0).toLocaleString('id-ID')}</span>
+          </li>
+        `).join('');
+
+        const pesanWA = encodeURIComponent(
+          `Halo Admin HeyaCamp, saya *${order.nama_penyewa}* ingin menanyakan status booking tanggal *${tglSewa}* dengan total *Rp ${Number(order.total_harga || 0).toLocaleString('id-ID')}*.`
+        );
+
+        return `
+          <div class="order-card">
+            <div class="order-top">
+              <span class="order-date"><i class="fa-regular fa-calendar"></i> Jadwal Sewa: ${escapeHTML(tglSewa)}</span>
+              <span class="order-badge">${escapeHTML(order.status || 'Tercatat di Sistem')}</span>
+            </div>
+            <ul class="order-items">${itemsHtml}</ul>
+            <div class="order-footer">
+              <span class="order-total">Total: Rp ${Number(order.total_harga || 0).toLocaleString('id-ID')}</span>
+              <a href="https://wa.me/6285641039650?text=${pesanWA}" target="_blank" class="btn-wa-ulang">
+                <i class="fa-brands fa-whatsapp"></i> Konfirmasi Admin
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    muatRiwayat();
+  </script>
+</body>
+</html>

@@ -9,7 +9,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-   <nav class="navbar">
+    <nav class="navbar">
         <div class="nav-logo">
             <img src="https://i.pinimg.com/736x/63/f7/b9/63f7b9e05066366fc3a65f4c3ae9eebd.jpg" alt="Logo">
         </div>
@@ -40,6 +40,11 @@
     </div>
 
     <div class="container">
+        <!-- Banner Status Akun Penyewa -->
+        <div id="userStatusBanner" style="margin-top: 16px; padding: 12px 16px; background: #faf6ee; border: 1.5px solid #e5dcc8; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.9rem; color: #1b2a24;">
+            <span>Memeriksa status akun...</span>
+        </div>
+
         <h2 style="margin-top: 20px;">Pilih Alat Outdoor</h2>
         <div class="grid" id="katalogList"></div>
 
@@ -53,7 +58,7 @@
             
             <button id="btnSewa" class="btn" style="background: #ed8805; width: 100%; color: white; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;" onclick="prosesSewaSemua()">Sewa Sekarang</button>
         </div>
-    </main>
+    </div>
 
     <div class="floating-cart" id="floatingCart" onclick="scrollToForm()">
         <i class="fa-solid fa-basket-shopping"></i>
@@ -92,7 +97,7 @@
         // Fungsi Sanitasi XSS
         function escapeHTML(str) {
             if (!str) return '';
-            return str.replace(/[&<>'"]/g, 
+            return String(str).replace(/[&<>'"]/g, 
                 tag => ({
                     '&': '&amp;',
                     '<': '&lt;',
@@ -102,6 +107,41 @@
                 }[tag])
             );
         }
+
+        // Cek Sesi Akun & Isi Otomatis Form Penyewa
+        async function cekSesiAkun() {
+            const banner = document.getElementById('userStatusBanner');
+            const { data: { user } } = await _supabase.auth.getUser();
+
+            if (user) {
+                const meta = user.user_metadata || {};
+                const namaAkun = (meta.nama_lengkap || meta.full_name || '').replace(/[^a-zA-Z\s]/g, '').trim();
+                const waAkun = (meta.no_whatsapp || '').replace(/[^0-9]/g, '').trim();
+
+                if (namaAkun) document.getElementById('namaPenyewa').value = namaAkun;
+                if (waAkun) document.getElementById('hpPenyewa').value = waAkun;
+
+                banner.innerHTML = `
+                    <span>⛺ Masuk sebagai <strong>${escapeHTML(namaAkun || user.email)}</strong></span>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <a href="riwayat.html" style="background: #1e5631; color: white; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Riwayat Sewa</a>
+                        <button type="button" onclick="logoutAkun()" style="background: #e06d3b; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">Keluar</button>
+                    </div>
+                `;
+            } else {
+                banner.innerHTML = `
+                    <span>Ingin data penyewa terisi otomatis & riwayat tercatat?</span>
+                    <a href="login.html" style="background: #ed8805; color: white; text-decoration: none; padding: 6px 14px; border-radius: 6px; font-weight: 600;">Masuk / Daftar</a>
+                `;
+            }
+        }
+
+        async function logoutAkun() {
+            await _supabase.auth.signOut();
+            window.location.reload();
+        }
+
+        cekSesiAkun();
 
         // RENDER KATALOG DENGAN AMAN
         const katalogList = document.getElementById('katalogList');
@@ -119,7 +159,7 @@
                         <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">${descAman}</p>
                     </div>
                     <div>
-                        <p style="font-weight: bold; color: #ed8805;">Rp ${alat.harga.toLocaleString()}/hari</p>
+                        <p style="font-weight: bold; color: #ed8805;">Rp ${alat.harga.toLocaleString('id-ID')}/hari</p>
                         <div class="quantity-control">
                             <button class="btn-qty" onclick="updateQty(${alat.id}, -1)">-</button>
                             <span class="qty-value" id="qty-${alat.id}">0</span>
@@ -204,10 +244,17 @@
             }
 
             try {
+                const { data: { user } } = await _supabase.auth.getUser();
+
                 // Simpan data ke database Supabase
                 const { error } = await _supabase.from('Pesanan').insert([{
-                    nama_penyewa: nama, nomor_hp: hp, tanggal_sewa: tgl,
-                    alamat: alamat, item_disewa: itemTerpilih, total_harga: totalHarga
+                    user_id: user ? user.id : null,
+                    nama_penyewa: nama,
+                    nomor_hp: hp,
+                    tanggal_sewa: tgl,
+                    alamat: alamat,
+                    item_disewa: itemTerpilih,
+                    total_harga: totalHarga
                 }]);
                 if (error) throw error;
 
@@ -244,5 +291,6 @@
             }
         }
     </script>
+    <script type="module" src="../scripts/nav-auth.js"></script>
 </body>
 </html>
