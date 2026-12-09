@@ -116,7 +116,7 @@ h2 {
 }
 
 .btn-qty {
-    background: #1e5631;
+    background: #ed8805;
     color: white;
     border: none;
     width: 30px; height: 30px;
@@ -156,7 +156,7 @@ h2 {
     position: absolute;
     top: -5px;
     right: -5px;
-    background: #1e5631; /* Warna hijau penanda jumlah */
+    background: #ed8805; /* Warna hijau penanda jumlah */
     color: white;
     font-size: 12px;
     font-weight: 900;
