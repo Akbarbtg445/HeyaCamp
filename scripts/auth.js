@@ -5,6 +5,31 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+const isAuthPage = /\/(login|register)\.html$/.test(window.location.pathname);
+
+function getRedirectTarget() {
+  const params = new URLSearchParams(window.location.search);
+  const redirectParam = params.get('redirect');
+  if (redirectParam) {
+    try {
+      const url = new URL(redirectParam, window.location.origin);
+      if (url.origin === window.location.origin) {
+        return url.href;
+      }
+    } catch (_) {}
+  }
+  return '../index.html';
+}
+
+// Jika sudah login dan membuka login.html / register.html, langsung alihkan
+if (isAuthPage) {
+  supabase.auth.getSession().then(({ data: { session } }) => {
+    if (session) {
+      window.location.replace(getRedirectTarget());
+    }
+  });
+}
+
 const alertBox = document.getElementById('auth-alert');
 
 function showAlert(message, type = 'error') {
@@ -14,7 +39,7 @@ function showAlert(message, type = 'error') {
   alertBox.hidden = false;
 }
 
-// Toggle Lihat / Sembunyikan Kata Sandi (mendukung login.html & register.html)
+// Toggle Lihat / Sembunyikan Kata Sandi
 document.querySelectorAll('.toggle-pw').forEach((btn) => {
   btn.addEventListener('click', () => {
     const targetId = btn.getAttribute('data-target') || 'password';
@@ -51,10 +76,10 @@ loginForm?.addEventListener('submit', async (e) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
 
-    showAlert('Berhasil masuk! Mengarahkan ke katalog...', 'success');
+    showAlert('Berhasil masuk! Membuka basecamp...', 'success');
     setTimeout(() => {
-      window.location.href = './katalog.html';
-    }, 800);
+      window.location.replace(getRedirectTarget());
+    }, 700);
   } catch (err) {
     showAlert(
       err.message === 'Invalid login credentials'
@@ -74,7 +99,6 @@ const registerForm = document.getElementById('register-form');
 const regNamaInput = document.getElementById('reg-nama');
 const regWaInput = document.getElementById('reg-wa');
 
-// Filter karakter agar sesuai aturan validasi di katalog.html
 regNamaInput?.addEventListener('input', () => {
   regNamaInput.value = regNamaInput.value.replace(/[^a-zA-Z\s]/g, '');
 });
@@ -124,10 +148,10 @@ registerForm?.addEventListener('submit', async (e) => {
     if (error) throw error;
 
     if (data.session) {
-      showAlert('Akun berhasil dibuat! Mengarahkan ke katalog...', 'success');
+      showAlert('Akun berhasil dibuat! Membuka basecamp...', 'success');
       setTimeout(() => {
-        window.location.href = './katalog.html';
-      }, 900);
+        window.location.replace(getRedirectTarget());
+      }, 800);
     } else {
       showAlert('Pendaftaran berhasil! Cek kotak masuk emailmu untuk konfirmasi akun sebelum login.', 'success');
       registerForm.reset();
@@ -150,7 +174,7 @@ registerForm?.addEventListener('submit', async (e) => {
 document.getElementById('google-login-btn')?.addEventListener('click', async () => {
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
-    options: { redirectTo: `${window.location.origin}/pages/katalog.html` }
+    options: { redirectTo: getRedirectTarget() }
   });
   if (error) showAlert(error.message);
 });
