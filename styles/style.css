@@ -877,3 +877,36 @@ th { background: #2d6a4f; color: white; }
         grid-template-columns: 1fr;
     }
 }
+/* Corak geometris ala Yuru Camp (ukuran disesuaikan agar lebih lega) */
+.yuru-top-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 135px;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: 123px 135px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='165' viewBox='0 0 150 165'%3E%3Crect width='150' height='14' fill='%236D8EC5'/%3E%3Crect y='19' width='150' height='5' fill='%23EA783A'/%3E%3Cpolygon points='4,29 146,29 75,152' fill='%236D8EC5'/%3E%3Cpolygon points='22,29 128,29 75,121' fill='%23FFFFFF'/%3E%3Cpolygon points='34,29 116,29 75,100' fill='%23EA783A'/%3E%3C/svg%3E");
+}
+
+/* Beri jarak aman di atas judul HeyaCamp agar tidak menempel dengan ujung segitiga */
+.header-heya {
+  position: relative;
+  z-index: 1;
+  padding-top: 42px;
+}
+
+/* Penyesuaian di layar HP */
+@media (max-width: 768px) {
+  .yuru-top-pattern {
+    height: 85px;
+    background-size: 77px 85px;
+  }
+
+  .header-heya {
+    padding-top: 52px;
+  }
+}
