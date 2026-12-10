@@ -3,78 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cerita Camp - HeyaCamp</title>
+    <title>Cerita Camp — HeyaCamp</title>
+    <meta name="description" content="Baca kisah perjalanan camping, lihat galeri foto, dan tinggalkan komentar di komunitas HeyaCamp.">
+    <link rel="icon" type="image/jpeg" href="../images/heya%20logo.jpeg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../styles/f.postingan.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script type="module" src="../scripts/auth-guard.js"></script>
     <link rel="stylesheet" href="../styles/navbar.css">
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="nav-pill">
-            <a href="../index.html" class="nav-logo" title="HeyaCamp">
-                <img src="https://i.pinimg.com/736x/63/f7/b9/63f7b9e05066366fc3a65f4c3ae9eebd.jpg" alt="Logo HeyaCamp">
-            </a>
+    <nav class="navbar"></nav>
+    <div class="mobile-nav"></div>
 
-            <ul class="nav-links">
-                <li><a href="../index.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
-
-                <li class="nav-dropdown">
-                    <a href="katalog.html">
-                        <i class="fa-solid fa-campground"></i> Sewa Alat <i class="fa-solid fa-chevron-down caret"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a href="katalog.html"><i class="fa-solid fa-tent"></i> Katalog Alat</a></li>
-                        <li><a href="boking.html"><i class="fa-solid fa-mountain"></i> Alat Sedang Disewa</a></li>
-                        <li><a href="cara sewa.html"><i class="fa-solid fa-book-open"></i> Cara Sewa</a></li>
-                        <li><a href="lokasi.html"><i class="fa-solid fa-map-location-dot"></i> Lokasi Basecamp</a></li>
-                    </ul>
-                </li>
-
-                <li><a href="komunitas.html"><i class="fa-regular fa-user"></i> Komunitas</a></li>
-                <li>
-                    <a href="ca.html">
-                        <i class="fa-solid fa-tent"></i>
-                        <span class="text-stack"><span>Camp</span><span>Area</span></span>
-                    </a>
-                </li>
-                <li><a href="ak.html"><i class="fa-regular fa-calendar"></i> Acara</a></li>
-                <li><a href="nonton.html"><i class="fa-regular fa-circle-play"></i> Nonton</a></li>
-            </ul>
-
-            <div class="nav-profile-wrapper" id="navProfileContainer"></div>
-        </div>
-    </nav>
-
-    <div class="mobile-nav">
-        <a href="../index.html" class="mobile-nav-item">
-            <i class="fa-solid fa-house"></i>
-            <span>Beranda</span>
-        </a>
-        <a href="katalog.html" class="mobile-nav-item">
-            <i class="fa-solid fa-campground"></i>
-            <span>Sewa</span>
-        </a>
-        <a href="komunitas.html" class="mobile-nav-item">
-            <i class="fa-regular fa-user"></i>
-            <span>Komunitas</span>
-        </a>
-        <a href="aktivitas.html" class="mobile-nav-item">
-            <i class="fa-solid fa-wave-square"></i>
-            <span>Aktivitas</span>
-        </a>
-        <a href="ca.html" class="mobile-nav-item">
-            <i class="fa-solid fa-tent"></i>
-            <span>Area</span>
-        </a>
-    </div>
-    
     <div class="post-container">
         <div id="postHero" class="post-hero" style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), transparent), url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200');">
-            <button onclick="window.history.back()" class="floating-btn btn-back"><i class="fa-solid fa-arrow-left"></i></button>
-            <button onclick="copyLink()" class="floating-btn btn-share"><i class="fa-solid fa-share-nodes"></i></button>
+            <button type="button" id="btnBackPost" class="floating-btn btn-back"><i class="fa-solid fa-arrow-left"></i></button>
+            <button type="button" id="btnShareTop" class="floating-btn btn-share"><i class="fa-solid fa-share-nodes"></i></button>
 
             <div class="post-tags">
                 <div class="tag-pill"><i class="fa-regular fa-calendar" style="color: #fbbf24;"></i> <span id="viewDate">Memuat...</span></div>
@@ -86,29 +30,27 @@
         <div class="content-grid">
             <div>
                 <div class="article-card">
-                    <div class="article-text" id="viewContent">
-                        Memuat cerita...
-                    </div>
-                    
+                    <div class="article-text" id="viewContent">Memuat cerita...</div>
+
                     <div class="post-actions">
-                        <button id="btnLike" class="action-btn" onclick="addLike()">
+                        <button type="button" id="btnLike" class="action-btn">
                             <i id="likeIcon" class="fa-regular fa-heart"></i> <span id="likeCount">0</span>
                         </button>
-                        <button class="action-btn" onclick="scrollToKomentar()"><i class="fa-regular fa-comment"></i> Komentar</button>
-                        <button class="action-btn" onclick="openGalleryModal()"><i class="fa-regular fa-image"></i> Tambah Foto</button>
-                        <button class="action-btn btn-share-action" onclick="copyLink()"><i class="fa-solid fa-share-nodes"></i> Bagikan</button>
+                        <button type="button" class="action-btn" id="btnScrollKomentar"><i class="fa-regular fa-comment"></i> Komentar</button>
+                        <button type="button" class="action-btn" id="btnOpenGallery"><i class="fa-regular fa-image"></i> Tambah Foto</button>
+                        <button type="button" class="action-btn btn-share-action" id="btnShareBottom"><i class="fa-solid fa-share-nodes"></i> Bagikan</button>
                     </div>
 
                     <div id="gallerySection" style="margin-top: 35px; display: none;">
                         <h3 style="margin-top: 0; margin-bottom: 20px; font-size: 20px; color: #0f172a;">Galeri Foto (<span id="galleryCount">0</span>)</h3>
-                        <div id="galleryGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px;">
-                        </div>
+                        <div id="galleryGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px;"></div>
                     </div>
-                </div> <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 30px 0;">
+                </div>
+                <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 30px 0;">
 
                 <div class="comments-section" id="commentsSection">
                     <h3 style="margin-bottom: 20px; font-size: 20px; color: #0f172a;">Komentar (<span id="commentCount">0</span>)</h3>
-                    
+
                     <form id="formKomentar" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px;">
                         <input type="text" id="commentUser" placeholder="Nama kamu ..." style="padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; font-family: inherit;" required>
                         <textarea id="commentText" placeholder="Tulis komentar seru tentang camp ini..." style="padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; height: 80px; font-family: inherit;" required></textarea>
@@ -127,13 +69,11 @@
                     <div class="author-info">
                         <div style="position: relative;">
                             <div class="author-avatar">
-                                <img id="viewAvatar" src="https://res.cloudinary.com/dgks398q1/image/upload/v1769689294/prod/avatars/q7ymlahj5qeetfhi5px4.jpg" style="width:100%; height:100%; object-fit:cover;">
+                                <img id="viewAvatar" src="../images/heya%20logo.jpeg" alt="Avatar" style="width:100%; height:100%; object-fit:cover;">
                             </div>
-                            
                         </div>
                         <div>
                             <strong id="viewAuthor" style="font-size: 16px; color: #1e293b;">Memuat...</strong><br>
-                            
                         </div>
                     </div>
                 </div>
@@ -156,256 +96,300 @@
             <form id="formGallery">
                 <div style="margin-bottom:15px;">
                     <label style="display:block; margin-bottom:5px; font-weight:600;">Link Foto (URL)</label>
-                    <input type="url" id="galleryInputUrl" placeholder="Masukkan link foto (Google Drive/GitHub)..." style="width:100%; padding:12px; border:1px solid #e2e8f0; border-radius:10px;" required>
+                    <input type="url" id="galleryInputUrl" placeholder="Masukkan link foto (Google Drive/GitHub)..." style="width:100%; padding:12px; border:1px solid #e2e8f0; border-radius:10px; box-sizing:border-box;" required>
                 </div>
                 <div style="display:flex; gap:10px; justify-content:flex-end;">
-                    <button type="button" onclick="closeGalleryModal()" style="padding:10px 20px; border-radius:10px; border:none; background:#f1f5f9; font-weight:600; cursor:pointer;">Batal</button>
+                    <button type="button" id="btnCloseGallery" style="padding:10px 20px; border-radius:10px; border:none; background:#f1f5f9; font-weight:600; cursor:pointer;">Batal</button>
                     <button type="submit" style="padding:10px 20px; border-radius:10px; border:none; background:#ed8805; color:white; font-weight:600; cursor:pointer;">Upload Foto</button>
                 </div>
             </form>
         </div>
     </div>
 
-<script>
-    const supabaseUrl = 'https://thksrgevzinamnbhdrqz.supabase.co'; 
-    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRoa3NyZ2V2emluYW1uYmhkcnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2NDg5MjYsImV4cCI6MjA5NDIyNDkyNn0.VnAlU6B-ZXMta1cbB9scN2eBQbCkabg_98mJCw5j9ek'; 
-    const { createClient } = supabase;
-    const _supabase = createClient(supabaseUrl, supabaseKey);
+    <script type="module">
+        import { supabase, escapeHTML, safeUrl, convertGoogleDriveUrl } from '../scripts/auth.js';
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const rawId = urlParams.get('id');
-    const postId = rawId ? parseInt(rawId, 10) : null;
+        const urlParams = new URLSearchParams(window.location.search);
+        const rawId = urlParams.get('id');
+        const postId = rawId ? parseInt(rawId, 10) : null;
 
-    let userSudahLike = false;
+        let currentLikes = 0;
+        let userSudahLike = false;
+        let likeStorageKey = 'heya_liked_posts_guest';
 
-    function convertGoogleDriveUrl(url) {
-        const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-        if (match && match[1]) {
-            return `https://lh3.googleusercontent.com/d/${match[1]}`;
-        }
-        return url;
-    }
-
-    async function loadFullPost() {
-        if (!postId) return;
-
-        try {
-            const { data: post, error } = await _supabase
-                .from('Aktivitas') 
-                .select('*')
-                .eq('id', postId)
-                .single();
-
-            if (error) throw error;
-
-            if (post) {
-                const formattedDate = new Date(post.activity_date).toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
-                const bannerImg = post.photo_url ? convertGoogleDriveUrl(post.photo_url) : 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200';
-
-                document.getElementById('postHero').style.backgroundImage = `linear-gradient(to top, rgba(0,0,0,0.9), transparent), url('${bannerImg}')`;
-                document.getElementById('viewTitle').innerText = post.title;
-                document.getElementById('viewDate').innerText = formattedDate;
-                document.getElementById('viewLocation').innerText = post.location;
-                document.getElementById('viewContent').innerText = post.description;
-                
-                // Menampilkan nama pembuat cerita (author), dengan fallback ke community_name jika kolom author kosong
-                document.getElementById('viewAuthor').innerText = post.author || post.community_name;
-                
-                window.currentLikes = post.likes_count || 0;
-                document.getElementById('likeCount').innerText = window.currentLikes;
-
-                loadOtherActivities(post.community_name, post.id);
-                loadComments(post.id);
-                loadGallery(post.id);
+        function getLikedSet() {
+            try {
+                return new Set(JSON.parse(localStorage.getItem(likeStorageKey) || '[]'));
+            } catch (_) {
+                return new Set();
             }
-        } catch (err) {
-            console.error("Gagal memuat:", err);
-            document.getElementById('viewContent').innerHTML = `<span style="color:red;">Gagal memuat data: ${err.message}</span>`;
-        }
-    }
-
-    async function addLike() {
-        if (!postId) return;
-
-        const icon = document.getElementById('likeIcon');
-        const countSpan = document.getElementById('likeCount');
-        const btnLike = document.getElementById('btnLike');
-
-        if (!userSudahLike) {
-            window.currentLikes += 1;
-            userSudahLike = true;
-            icon.className = "fa-solid fa-heart";
-            btnLike.style.color = "#ef4444";
-        } else {
-            window.currentLikes -= 1;
-            userSudahLike = false;
-            icon.className = "fa-regular fa-heart";
-            btnLike.style.color = "";
         }
 
-        countSpan.innerText = window.currentLikes;
-
-        try {
-            const { error } = await _supabase
-                .from('Aktivitas')
-                .update({ likes_count: window.currentLikes })
-                .eq('id', postId);
-
-            if (error) throw error;
-        } catch (err) {
-            console.error("Gagal menyimpan data like:", err.message);
+        function saveLikedSet(set) {
+            localStorage.setItem(likeStorageKey, JSON.stringify([...set]));
         }
-    }
 
-    async function loadComments(currentPostId) {
-        const container = document.getElementById('commentsList');
-        try {
-            const { data: comments, error } = await _supabase
-                .from('Komentar')
-                .select('*')
-                .eq('post_id', currentPostId)
-                .order('created_at', { ascending: false });
+        function syncLikeUI() {
+            const icon = document.getElementById('likeIcon');
+            const btnLike = document.getElementById('btnLike');
+            document.getElementById('likeCount').innerText = currentLikes;
+            if (userSudahLike) {
+                icon.className = "fa-solid fa-heart";
+                btnLike.style.color = "#ef4444";
+            } else {
+                icon.className = "fa-regular fa-heart";
+                btnLike.style.color = "";
+            }
+        }
 
-            if (error) throw error;
+        async function initUserContext() {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (user) {
+                likeStorageKey = `heya_liked_posts_${user.id}`;
+                const meta = user.user_metadata || {};
+                const nama = (meta.nama_lengkap || meta.full_name || user.email.split('@')[0]).trim();
+                const commentUserEl = document.getElementById('commentUser');
+                if (commentUserEl && !commentUserEl.value) {
+                    commentUserEl.value = nama;
+                }
+            }
+        }
 
-            document.getElementById('commentCount').innerText = comments ? comments.length : 0;
+        async function loadFullPost() {
+            if (!postId) return;
 
-            if (comments && comments.length > 0) {
-                let html = '';
-                comments.forEach(c => {
-                    const dateStr = new Date(c.created_at).toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
-                    html += `
-                        <div style="display: flex; gap: 15px; border-bottom: 1px solid #f8fafc; padding-bottom: 15px; margin-bottom:15px;">
-                            <div style="width: 40px; height: 40px; border-radius: 50%; background: #e2e8f0; overflow: hidden; flex-shrink: 0;">
-                                <img src="https://ui-avatars.com/api/?name=${c.username}&background=random" style="width: 100%;">
-                            </div>
-                            <div>
-                                <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 5px;">
-                                    <strong style="color: #1e293b; font-size: 15px;">${c.username}</strong>
-                                    <span style="color: #94a3b8; font-size: 12px;">${dateStr}</span>
+            try {
+                const { data: post, error } = await supabase
+                    .from('Aktivitas')
+                    .select('*')
+                    .eq('id', postId)
+                    .single();
+
+                if (error) throw error;
+
+                if (post) {
+                    const formattedDate = new Date(post.activity_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+                    const bannerImg = safeUrl(convertGoogleDriveUrl(post.photo_url), 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200');
+
+                    document.getElementById('postHero').style.backgroundImage = `linear-gradient(to top, rgba(0,0,0,0.9), transparent), url("${bannerImg.replace(/"/g, '%22')}")`;
+                    document.getElementById('viewTitle').innerText = post.title || '';
+                    document.getElementById('viewDate').innerText = formattedDate;
+                    document.getElementById('viewLocation').innerText = post.location || '-';
+                    document.getElementById('viewContent').innerText = post.description || '';
+                    document.getElementById('viewAuthor').innerText = post.author || post.community_name || 'Member HeyaCamp';
+
+                    currentLikes = Math.max(0, Number(post.likes_count) || 0);
+                    userSudahLike = getLikedSet().has(postId);
+                    syncLikeUI();
+
+                    loadOtherActivities(post.community_name, post.id);
+                    loadComments(post.id);
+                    loadGallery(post.id);
+                }
+            } catch (err) {
+                console.error("Gagal memuat:", err);
+                document.getElementById('viewContent').innerHTML = `<span style="color:red;">Gagal memuat data: ${escapeHTML(err.message)}</span>`;
+            }
+        }
+
+        async function addLike() {
+            if (!postId) return;
+            const likedSet = getLikedSet();
+
+            if (!userSudahLike) {
+                currentLikes += 1;
+                userSudahLike = true;
+                likedSet.add(postId);
+            } else {
+                currentLikes = Math.max(0, currentLikes - 1);
+                userSudahLike = false;
+                likedSet.delete(postId);
+            }
+
+            saveLikedSet(likedSet);
+            syncLikeUI();
+
+            try {
+                const { error } = await supabase
+                    .from('Aktivitas')
+                    .update({ likes_count: currentLikes })
+                    .eq('id', postId);
+                if (error) throw error;
+            } catch (err) {
+                console.error("Gagal menyimpan data like:", err.message);
+            }
+        }
+
+        async function loadComments(currentPostId) {
+            const container = document.getElementById('commentsList');
+            try {
+                const { data: comments, error } = await supabase
+                    .from('Komentar')
+                    .select('*')
+                    .eq('post_id', currentPostId)
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                document.getElementById('commentCount').innerText = comments ? comments.length : 0;
+
+                if (comments && comments.length > 0) {
+                    container.innerHTML = comments.map(c => {
+                        const dateStr = new Date(c.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+                        const safeUser = escapeHTML(c.username);
+                        const safeContent = escapeHTML(c.content);
+                        const avatarSrc = `https://ui-avatars.com/api/?name=${encodeURIComponent(c.username || 'U')}&background=random`;
+                        return `
+                            <div style="display: flex; gap: 15px; border-bottom: 1px solid #f8fafc; padding-bottom: 15px; margin-bottom:15px;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background: #e2e8f0; overflow: hidden; flex-shrink: 0;">
+                                    <img src="${escapeHTML(avatarSrc)}" alt="${safeUser}" style="width: 100%;">
                                 </div>
-                                <p style="margin: 0; color: #475569; font-size: 14px; line-height: 1.5;">${c.content}</p>
-                            </div>
-                        </div>`;
-                });
-                container.innerHTML = html;
-            } else {
-                container.innerHTML = '<p style="color: #94a3b8; text-align: center; font-size: 14px;">Belum ada komentar.</p>';
-            }
-        } catch (err) { console.error(err); }
-    }
-
-    document.getElementById('formKomentar').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const usernameInput = document.getElementById('commentUser').value;
-        const contentInput = document.getElementById('commentText').value;
-
-        try {
-            const { error } = await _supabase
-                .from('Komentar')
-                .insert([{ post_id: postId, username: usernameInput, content: contentInput }]);
-
-            if (error) throw error;
-
-            document.getElementById('commentText').value = '';
-            loadComments(postId);
-        } catch (err) {
-            alert("Gagal mengirim komentar: " + err.message);
-        }
-    });
-
-    async function loadGallery(currentPostId) {
-        const section = document.getElementById('gallerySection');
-        const grid = document.getElementById('galleryGrid');
-        try {
-            const { data: photos, error } = await _supabase
-                .from('Galeri')
-                .select('*')
-                .eq('post_id', currentPostId);
-
-            if (error) throw error;
-
-            if (photos && photos.length > 0) {
-                section.style.display = 'block';
-                document.getElementById('galleryCount').innerText = photos.length;
-                let html = '';
-                photos.forEach(photo => {
-                    const fixedUrl = convertGoogleDriveUrl(photo.image_url);
-                    html += `
-                        <div style="border-radius: 15px; overflow: hidden; aspect-ratio: 1/1; background: #f1f5f9; border: 1px solid #e2e8f0;">
-                            <img src="${fixedUrl}" style="width:100%; height:100%; object-fit:cover;">
-                        </div>`;
-                });
-                grid.innerHTML = html;
-            } else {
-                section.style.display = 'none';
-            }
-        } catch (err) { console.error(err); }
-    }
-
-    document.getElementById('formGallery').addEventListener('submit', async function(e) {
-        e.preventDefault();
-
-        if (!postId || isNaN(postId)) {
-            alert("Gagal: ID Postingan tidak valid atau tidak ditemukan di URL!");
-            return;
+                                <div>
+                                    <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 5px;">
+                                        <strong style="color: #1e293b; font-size: 15px;">${safeUser}</strong>
+                                        <span style="color: #94a3b8; font-size: 12px;">${escapeHTML(dateStr)}</span>
+                                    </div>
+                                    <p style="margin: 0; color: #475569; font-size: 14px; line-height: 1.5;">${safeContent}</p>
+                                </div>
+                            </div>`;
+                    }).join('');
+                } else {
+                    container.innerHTML = '<p style="color: #94a3b8; text-align: center; font-size: 14px;">Belum ada komentar.</p>';
+                }
+            } catch (err) { console.error(err); }
         }
 
-        const rawUrlInput = document.getElementById('galleryInputUrl').value;
-        const finalImageUrl = convertGoogleDriveUrl(rawUrlInput);
+        async function loadGallery(currentPostId) {
+            const section = document.getElementById('gallerySection');
+            const grid = document.getElementById('galleryGrid');
+            try {
+                const { data: photos, error } = await supabase
+                    .from('Galeri')
+                    .select('*')
+                    .eq('post_id', currentPostId);
 
-        try {
-            const { error } = await _supabase
-                .from('Galeri')
-                .insert([{ post_id: postId, image_url: finalImageUrl }]);
+                if (error) throw error;
 
-            if (error) throw error;
-
-            document.getElementById('galleryInputUrl').value = '';
-            closeGalleryModal();
-            loadGallery(postId);
-        } catch (err) {
-            alert("Gagal menambahkan foto: " + err.message);
+                if (photos && photos.length > 0) {
+                    section.style.display = 'block';
+                    document.getElementById('galleryCount').innerText = photos.length;
+                    grid.innerHTML = photos.map(photo => {
+                        const fixedUrl = safeUrl(convertGoogleDriveUrl(photo.image_url), '');
+                        if (!fixedUrl) return '';
+                        return `
+                            <div style="border-radius: 15px; overflow: hidden; aspect-ratio: 1/1; background: #f1f5f9; border: 1px solid #e2e8f0;">
+                                <img src="${escapeHTML(fixedUrl)}" alt="Galeri camp" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
+                            </div>`;
+                    }).join('');
+                } else {
+                    section.style.display = 'none';
+                }
+            } catch (err) { console.error(err); }
         }
-    });
 
-    async function loadOtherActivities(commName, currentPostId) {
-        const container = document.getElementById('otherActivities');
-        try {
-            const { data: others, error } = await _supabase
-                .from('Aktivitas')
-                .select('*')
-                .eq('community_name', commName)
-                .neq('id', currentPostId)
-                .limit(3);
+        async function loadOtherActivities(commName, currentPostId) {
+            const container = document.getElementById('otherActivities');
+            try {
+                const { data: others, error } = await supabase
+                    .from('Aktivitas')
+                    .select('*')
+                    .eq('community_name', commName)
+                    .neq('id', currentPostId)
+                    .limit(3);
 
-            if (error) throw error;
-            if (others && others.length > 0) {
-                let html = '';
-                others.forEach(item => {
-                    const itemPhoto = item.photo_url ? convertGoogleDriveUrl(item.photo_url) : '';
-                    html += `<a href="detail-postingan.html?id=${item.id}" style="text-decoration:none; color:inherit; display:flex; gap:10px; margin-bottom:15px;">
-                        <img src="${itemPhoto}" style="width:60px; height:60px; border-radius:10px; object-fit:cover;">
-                        <div><h4 style="margin:0; font-size:14px;">${item.title}</h4><small>${item.location}</small></div>
-                    </a>`;
-                });
-                container.innerHTML = html;
-            } else {
-                container.innerHTML = '<p style="color: #94a3b8; font-size: 13px; text-align: center;">Tidak ada aktivitas lain.</p>';
+                if (error) throw error;
+                if (others && others.length > 0) {
+                    container.innerHTML = others.map(item => {
+                        const itemPhoto = safeUrl(convertGoogleDriveUrl(item.photo_url), '../images/heya%20logo.jpeg');
+                        return `<a href="detail-postingan.html?id=${escapeHTML(item.id)}" style="text-decoration:none; color:inherit; display:flex; gap:10px; margin-bottom:15px;">
+                            <img src="${escapeHTML(itemPhoto)}" alt="${escapeHTML(item.title)}" style="width:60px; height:60px; border-radius:10px; object-fit:cover;">
+                            <div><h4 style="margin:0; font-size:14px;">${escapeHTML(item.title)}</h4><small>${escapeHTML(item.location)}</small></div>
+                        </a>`;
+                    }).join('');
+                } else {
+                    container.innerHTML = '<p style="color: #94a3b8; font-size: 13px; text-align: center;">Tidak ada aktivitas lain.</p>';
+                }
+            } catch (err) { console.error(err); }
+        }
+
+        document.getElementById('formKomentar').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const usernameInput = document.getElementById('commentUser').value.trim();
+            const contentInput = document.getElementById('commentText').value.trim();
+            if (!usernameInput || !contentInput) return;
+
+            try {
+                const { error } = await supabase
+                    .from('Komentar')
+                    .insert([{ post_id: postId, username: usernameInput, content: contentInput }]);
+
+                if (error) throw error;
+
+                document.getElementById('commentText').value = '';
+                loadComments(postId);
+            } catch (err) {
+                alert("Gagal mengirim komentar: " + err.message);
             }
-        } catch (err) { console.error(err); }
-    }
+        });
 
-    function scrollToKomentar() {
-        document.getElementById('commentsSection').scrollIntoView({ behavior: 'smooth' });
-    }
-    function openGalleryModal() { document.getElementById('modalGallery').style.display = 'flex'; }
-    function closeGalleryModal() { document.getElementById('modalGallery').style.display = 'none'; }
-    function copyLink() { navigator.clipboard.writeText(window.location.href); alert("Link postingan disalin!"); }
+        document.getElementById('formGallery').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            if (!postId || Number.isNaN(postId)) {
+                alert("Gagal: ID Postingan tidak valid atau tidak ditemukan di URL!");
+                return;
+            }
 
-    window.onload = loadFullPost;
-</script>
+            const rawUrlInput = document.getElementById('galleryInputUrl').value.trim();
+            const finalImageUrl = safeUrl(convertGoogleDriveUrl(rawUrlInput), '');
+            if (!finalImageUrl) {
+                alert("Link foto tidak valid. Gunakan URL http:// atau https://.");
+                return;
+            }
 
+            try {
+                const { error } = await supabase
+                    .from('Galeri')
+                    .insert([{ post_id: postId, image_url: finalImageUrl }]);
+
+                if (error) throw error;
+
+                document.getElementById('galleryInputUrl').value = '';
+                document.getElementById('modalGallery').style.display = 'none';
+                loadGallery(postId);
+            } catch (err) {
+                alert("Gagal menambahkan foto: " + err.message);
+            }
+        });
+
+        document.getElementById('btnLike').addEventListener('click', addLike);
+        document.getElementById('btnBackPost').addEventListener('click', () => window.history.back());
+        document.getElementById('btnScrollKomentar').addEventListener('click', () => {
+            document.getElementById('commentsSection').scrollIntoView({ behavior: 'smooth' });
+        });
+        document.getElementById('btnOpenGallery').addEventListener('click', async () => {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) {
+                alert('Silakan masuk akun terlebih dahulu untuk menambahkan foto ke galeri.');
+                window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+                return;
+            }
+            document.getElementById('modalGallery').style.display = 'flex';
+        });
+        document.getElementById('btnCloseGallery').addEventListener('click', () => {
+            document.getElementById('modalGallery').style.display = 'none';
+        });
+        const copyLink = () => {
+            navigator.clipboard.writeText(window.location.href);
+            alert("Link postingan disalin!");
+        };
+        document.getElementById('btnShareTop').addEventListener('click', copyLink);
+        document.getElementById('btnShareBottom').addEventListener('click', copyLink);
+
+        (async () => {
+            await initUserContext();
+            await loadFullPost();
+        })();
+    </script>
     <script type="module" src="../scripts/nav-auth.js"></script>
 </body>
 </html>

@@ -170,9 +170,143 @@ h2 {
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
 
-/* Kelas Animasi Pemicu Efek Mengembang Mengagetkan */
 .cart-pop {
-    transform: scale(1.2) !important;
+    transform: scale(1.15) !important;
+}
+
+.floating-cart.is-visible {
+    transform: scale(1);
+}
+
+/* Filter & Search Bar Katalog */
+.katalog-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0 6px;
+}
+
+.katalog-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.katalog-search-box i {
+    position: absolute;
+    left: 14px;
+    color: #94a3b8;
+}
+
+.katalog-search-box input {
+    width: 100%;
+    padding: 12px 14px 12px 40px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.katalog-search-box input:focus {
+    outline: none;
+    border-color: #ed8805;
+}
+
+.category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cat-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cat-pill:hover,
+.cat-pill.active {
+    background: #ed8805;
+    border-color: #ed8805;
+    color: #ffffff;
+}
+
+.stok-badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+
+.stok-ada {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.stok-habis {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.btn-qty:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.order-summary-box {
+    background: #faf6ee;
+    border: 1.5px solid #e5dcc8;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0;
+}
+
+.order-summary-box h4 {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    color: #1b2a24;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    color: #475569;
+    padding: 4px 0;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px dashed #d6cbb5;
+    margin-top: 8px;
+    padding-top: 10px;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #e06d3b;
+}
+
+.durasi-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    .durasi-row {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* =========================================

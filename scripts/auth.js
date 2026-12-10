@@ -1,9 +1,52 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL = 'https://thksrgevzinamnbhdrqz.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRoa3NyZ2V2emluYW1uYmhkcnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2NDg5MjYsImV4cCI6MjA5NDIyNDkyNn0.VnAlU6B-ZXMta1cbB9scN2eBQbCkabg_98mJCw5j9ek';
+export const SUPABASE_URL = 'https://thksrgevzinamnbhdrqz.supabase.co';
+export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRoa3NyZ2V2emluYW1uYmhkcnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2NDg5MjYsImV4cCI6MjA5NDIyNDkyNn0.VnAlU6B-ZXMta1cbB9scN2eBQbCkabg_98mJCw5j9ek';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+/**
+ * Escape karakter HTML untuk mencegah XSS saat merender data ke DOM.
+ */
+export function escapeHTML(str) {
+  if (str === null || str === undefined) return '';
+  return String(str).replace(/[&<>'"]/g, (tag) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    "'": '&#39;',
+    '"': '&quot;'
+  }[tag]));
+}
+
+/**
+ * Validasi URL agar hanya mengizinkan skema http(s) atau path lokal/data-image aman.
+ */
+export function safeUrl(url, fallback = '') {
+  if (!url) return fallback;
+  const trimmed = String(url).trim();
+  if (/^(https?:\/\/|\/|\.\.?\/|images\/|data:image\/(png|jpe?g|gif|webp);base64,)/i.test(trimmed)) {
+    return trimmed;
+  }
+  return fallback;
+}
+
+/**
+ * Konversi link share Google Drive ke URL gambar langsung yang lebih stabil.
+ */
+export function convertGoogleDriveUrl(url) {
+  if (!url) return '';
+  const trimmed = String(url).trim();
+  if (trimmed.includes('drive.google.com')) {
+    const match = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (match && match[1]) {
+      return `https://lh3.googleusercontent.com/d/${match[1]}`;
+    }
+  }
+  return trimmed;
+}
+
+window.HeyaUtils = { escapeHTML, safeUrl, convertGoogleDriveUrl };
 
 const isAuthPage = /\/(login|register)(\.html)?$/.test(window.location.pathname);
 

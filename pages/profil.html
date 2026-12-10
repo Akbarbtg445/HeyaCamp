@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Saya — HeyaCamp</title>
+  <meta name="description" content="Kelola nama lengkap, nomor WhatsApp, dan profil akun member HeyaCamp.">
+  <link rel="icon" type="image/jpeg" href="../images/heya%20logo.jpeg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../styles/katalog.css" />
+  <link rel="stylesheet" href="../styles/navbar.css" />
+  <script type="module" src="../scripts/auth-guard.js"></script>
+  <style>
+    .profil-wrap {
+      max-width: 720px;
+      margin: 24px auto 60px;
+    }
+    .profil-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+    .profil-hero {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .profil-hero img {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ed8805;
+    }
+    .profil-hero h2 {
+      margin: 0 0 4px;
+      color: #0f172a;
+    }
+    .profil-hero p {
+      margin: 0;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+    .form-field {
+      margin-bottom: 16px;
+    }
+    .form-field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      background: #ffffff;
+    }
+    .form-field input:disabled {
+      background: #f8fafc;
+      color: #64748b;
+    }
+    .profil-alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .profil-alert.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .profil-alert.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .btn-save-profil {
+      background: #ed8805;
+      color: #ffffff;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-save-profil:hover {
+      background: #d97706;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar"></nav>
+  <div class="mobile-nav"></div>
+
+  <main class="profil-wrap">
+    <div class="profil-card">
+      <div class="profil-hero">
+        <img id="profilAvatarImg" src="../images/heya%20logo.jpeg" alt="Foto Profil">
+        <div>
+          <h2 id="profilDisplayName">Memuat Profil...</h2>
+          <p id="profilDisplayEmail">-</p>
+        </div>
+      </div>
+
+      <div id="profilAlert" class="profil-alert" hidden></div>
+
+      <form id="profilForm">
+        <div class="form-field">
+          <label for="profEmail">Email Akun</label>
+          <input type="email" id="profEmail" disabled />
+        </div>
+
+        <div class="form-field">
+          <label for="profNama">Nama Lengkap (otomatis terisi saat sewa alat)</label>
+          <input type="text" id="profNama" placeholder="Nama lengkap" required />
+        </div>
+
+        <div class="form-field">
+          <label for="profWa">Nomor WhatsApp</label>
+          <input type="tel" id="profWa" placeholder="0856xxxxxxxx" required />
+        </div>
+
+        <div class="form-field">
+          <label for="profRole">Julukan Camper</label>
+          <select id="profRole">
+            <option value="Member Basecamp">Member Basecamp</option>
+            <option value="Camper Pemula">Camper Pemula</option>
+            <option value="Penjelajah Alam">Penjelajah Alam</option>
+            <option value="Pendaki Nusantara">Pendaki Nusantara</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="profAvatar">URL Foto Profil (Opsional)</label>
+          <input type="url" id="profAvatar" placeholder="https://..." />
+        </div>
+
+        <button type="submit" class="btn-save-profil" id="saveProfilBtn">Simpan Perubahan Profil</button>
+      </form>
+    </div>
+  </main>
+
+  <script type="module">
+    import { supabase, safeUrl } from '../scripts/auth.js';
+
+    const alertBox = document.getElementById('profilAlert');
+
+    function showAlert(msg, type = 'success') {
+      alertBox.textContent = msg;
+      alertBox.className = `profil-alert ${type}`;
+      alertBox.hidden = false;
+    }
+
+    document.getElementById('profNama').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/[^a-zA-Z\s]/g, '');
+    });
+    document.getElementById('profWa').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/[^0-9]/g, '');
+    });
+
+    async function loadProfil() {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const meta = user.user_metadata || {};
+      const nama = meta.nama_lengkap || meta.full_name || '';
+      const wa = meta.no_whatsapp || '';
+      const role = meta.role_label || 'Member Basecamp';
+      const avatar = safeUrl(meta.avatar_url || meta.picture, '../images/heya%20logo.jpeg');
+
+      document.getElementById('profilDisplayName').textContent = nama || user.email.split('@')[0];
+      document.getElementById('profilDisplayEmail').textContent = user.email;
+      document.getElementById('profilAvatarImg').src = avatar;
+
+      document.getElementById('profEmail').value = user.email;
+      document.getElementById('profNama').value = nama;
+      document.getElementById('profWa').value = wa;
+      document.getElementById('profRole').value = role;
+      document.getElementById('profAvatar').value = meta.avatar_url || '';
+    }
+
+    document.getElementById('profilForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alertBox.hidden = true;
+
+      const nama = document.getElementById('profNama').value.trim();
+      const wa = document.getElementById('profWa').value.trim();
+      const role = document.getElementById('profRole').value;
+      const avatarRaw = document.getElementById('profAvatar').value.trim();
+
+      if (!nama || !wa) {
+        showAlert('Nama lengkap dan nomor WhatsApp wajib diisi.', 'error');
+        return;
+      }
+      if (avatarRaw && !/^https?:\/\//i.test(avatarRaw)) {
+        showAlert('URL foto profil harus diawali http:// atau https://', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('saveProfilBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const { error } = await supabase.auth.updateUser({
+          data: {
+            nama_lengkap: nama,
+            no_whatsapp: wa,
+            role_label: role,
+            avatar_url: avatarRaw || null
+          }
+        });
+        if (error) throw error;
+
+        showAlert('Profil berhasil diperbarui! Data otomatis sinkron di halaman sewa.');
+        await loadProfil();
+      } catch (err) {
+        showAlert('Gagal memperbarui profil: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Perubahan Profil';
+      }
+    });
+
+    loadProfil();
+  </script>
+  <script type="module" src="../scripts/nav-auth.js"></script>
+</body>
+</html>

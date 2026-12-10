@@ -3,146 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog Alat - HeyaCamp</title>
+    <title>Katalog Alat — HeyaCamp</title>
+    <meta name="description" content="Pilih dan sewa perlengkapan camping lengkap di HeyaCamp: tenda, carrier, sleeping bag, matras, kompor portable, kursi, hingga sepatu trail.">
+    <link rel="icon" type="image/jpeg" href="../images/heya%20logo.jpeg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../styles/katalog.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script type="module" src="../scripts/auth-guard.js"></script>
     <link rel="stylesheet" href="../styles/navbar.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-pill">
-            <a href="../index.html" class="nav-logo" title="HeyaCamp">
-                <img src="https://i.pinimg.com/736x/63/f7/b9/63f7b9e05066366fc3a65f4c3ae9eebd.jpg" alt="Logo HeyaCamp">
-            </a>
+    <nav class="navbar"></nav>
+    <div class="mobile-nav"></div>
 
-            <ul class="nav-links">
-                <li><a href="../index.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
-
-                <li class="nav-dropdown">
-                    <a href="katalog.html">
-                        <i class="fa-solid fa-campground"></i> Sewa Alat <i class="fa-solid fa-chevron-down caret"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a href="katalog.html"><i class="fa-solid fa-tent"></i> Katalog Alat</a></li>
-                        <li><a href="boking.html"><i class="fa-solid fa-mountain"></i> Alat Sedang Disewa</a></li>
-                        <li><a href="cara sewa.html"><i class="fa-solid fa-book-open"></i> Cara Sewa</a></li>
-                        <li><a href="lokasi.html"><i class="fa-solid fa-map-location-dot"></i> Lokasi Basecamp</a></li>
-                    </ul>
-                </li>
-
-                <li><a href="komunitas.html"><i class="fa-regular fa-user"></i> Komunitas</a></li>
-                <li>
-                    <a href="ca.html">
-                        <i class="fa-solid fa-tent"></i>
-                        <span class="text-stack"><span>Camp</span><span>Area</span></span>
-                    </a>
-                </li>
-                <li><a href="ak.html"><i class="fa-regular fa-calendar"></i> Acara</a></li>
-                <li><a href="nonton.html"><i class="fa-regular fa-circle-play"></i> Nonton</a></li>
-            </ul>
-
-            <div class="nav-profile-wrapper" id="navProfileContainer"></div>
-        </div>
-    </nav>
-
-    <div class="mobile-nav">
-        <a href="../index.html" class="mobile-nav-item">
-            <i class="fa-solid fa-house"></i>
-            <span>Beranda</span>
-        </a>
-        <a href="katalog.html" class="mobile-nav-item">
-            <i class="fa-solid fa-campground"></i>
-            <span>Sewa</span>
-        </a>
-        <a href="komunitas.html" class="mobile-nav-item">
-            <i class="fa-regular fa-user"></i>
-            <span>Komunitas</span>
-        </a>
-        <a href="aktivitas.html" class="mobile-nav-item">
-            <i class="fa-solid fa-wave-square"></i>
-            <span>Aktivitas</span>
-        </a>
-        <a href="ca.html" class="mobile-nav-item">
-            <i class="fa-solid fa-tent"></i>
-            <span>Area</span>
-        </a>
-    </div>
-
-    <div class="container">
-        <!-- Banner Status Akun Penyewa -->
+    <div class="container" style="max-width: 1180px; margin: 0 auto;">
         <div id="userStatusBanner" style="margin-top: 16px; padding: 12px 16px; background: #faf6ee; border: 1.5px solid #e5dcc8; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.9rem; color: #1b2a24;">
             <span>Memeriksa status akun...</span>
         </div>
 
         <h2 style="margin-top: 20px;">Pilih Alat Outdoor</h2>
+
+        <div class="katalog-controls">
+            <div class="katalog-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchAlat" placeholder="Cari tenda, carrier, matras, kompor...">
+            </div>
+            <div class="category-pills" id="categoryPills">
+                <button type="button" class="cat-pill active" data-cat="Semua">Semua</button>
+                <button type="button" class="cat-pill" data-cat="Tenda">Tenda</button>
+                <button type="button" class="cat-pill" data-cat="Carrier">Carrier</button>
+                <button type="button" class="cat-pill" data-cat="Tidur & Matras">Tidur &amp; Matras</button>
+                <button type="button" class="cat-pill" data-cat="Masak & Logistik">Masak &amp; Logistik</button>
+                <button type="button" class="cat-pill" data-cat="Hiking & Sepatu">Hiking &amp; Sepatu</button>
+            </div>
+        </div>
+
         <div class="grid" id="katalogList"></div>
 
-        <div class="card" style="margin-top: 30px; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-            <h3>Data Penyewa</h3>
-            
-            <input type="text" id="namaPenyewa" placeholder="Nama Lengkap" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px;" oninput="filterNama(this)">
-            <input type="tel" id="hpPenyewa" placeholder="Nomor WhatsApp" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px;" oninput="filterAngka(this)">
-            <input type="date" id="tglSewa" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px;">
-            <textarea id="alamatPenyewa" placeholder="Alamat Lengkap" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; height: 80px;" oninput="filterAlamat(this)"></textarea>
-            
-            <button id="btnSewa" class="btn" style="background: #ed8805; width: 100%; color: white; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;" onclick="prosesSewaSemua()">Sewa Sekarang</button>
+        <div class="card" id="formSewaCard" style="margin-top: 30px; padding: 22px; background: #fff; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+            <h3 style="margin-top: 0;">Data Penyewa &amp; Ringkasan Sewa</h3>
+
+            <input type="text" id="namaPenyewa" placeholder="Nama Lengkap" style="width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box;">
+            <input type="tel" id="hpPenyewa" placeholder="Nomor WhatsApp (contoh: 0856xxxx)" style="width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box;">
+
+            <div class="durasi-row">
+                <div>
+                    <label for="tglSewa" style="display:block; font-size:0.84rem; font-weight:700; color:#475569; margin-top:6px;">Tanggal Ambil</label>
+                    <input type="date" id="tglSewa" style="width: 100%; padding: 12px; margin: 6px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box;">
+                </div>
+                <div>
+                    <label for="durasiSewa" style="display:block; font-size:0.84rem; font-weight:700; color:#475569; margin-top:6px;">Lama Sewa (Hari)</label>
+                    <select id="durasiSewa" style="width: 100%; padding: 12px; margin: 6px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; background:#fff;">
+                        <option value="1">1 Hari</option>
+                        <option value="2">2 Hari</option>
+                        <option value="3">3 Hari</option>
+                        <option value="4">4 Hari</option>
+                        <option value="5">5 Hari</option>
+                        <option value="6">6 Hari</option>
+                        <option value="7">7 Hari</option>
+                    </select>
+                </div>
+            </div>
+            <p id="infoTglKembali" style="margin: 2px 0 10px; font-size: 0.84rem; color: #1e5631; font-weight: 600;"></p>
+
+            <textarea id="alamatPenyewa" placeholder="Alamat Lengkap (contoh: Jl. Raya Bandar No. 12, RT 02/01, Batang)" style="width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; height: 80px; box-sizing: border-box; font-family: inherit;"></textarea>
+
+            <div class="order-summary-box" id="orderSummaryBox">
+                <h4><i class="fa-solid fa-receipt"></i> Ringkasan Alat Dipilih</h4>
+                <div id="orderSummaryContent" style="font-size: 0.88rem; color: #64748b;">
+                    Belum ada alat yang dipilih. Gunakan tombol <strong>+</strong> pada katalog di atas.
+                </div>
+            </div>
+
+            <button type="button" id="btnSewa" class="btn" style="background: #ed8805; width: 100%; color: white; padding: 15px; border: none; border-radius: 10px; font-weight: bold; font-size: 1rem; cursor: pointer;">
+                Sewa Sekarang
+            </button>
         </div>
     </div>
 
-    <div class="floating-cart" id="floatingCart" onclick="scrollToForm()">
+    <div class="floating-cart" id="floatingCart" title="Lihat ringkasan pesanan">
         <i class="fa-solid fa-basket-shopping"></i>
         <span class="cart-count" id="cartCount">0</span>
     </div>
 
-    <script>
-        const supabaseUrl = 'https://thksrgevzinamnbhdrqz.supabase.co';
-        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRoa3NyZ2V2emluYW1uYmhkcnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2NDg5MjYsImV4cCI6MjA5NDIyNDkyNn0.VnAlU6B-ZXMta1cbB9scN2eBQbCkabg_98mJCw5j9ek'; 
-        const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+    <script type="module">
+        import { supabase, escapeHTML, safeUrl } from '../scripts/auth.js';
 
         const alatOutdoor = [
-            { id: 1, nama: "Tenda Baseway Pavilo", harga: 35000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/Tenda%20Pavilo.png", desc: "Tenda Double layer, Kapasitas 4 orang, Frame Aloy" },
-            { id: 2, nama: "Tenda WildShell JayaDipa", harga: 35000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/tenda%20wild%20shel.png", desc: "Tenda Double layer, Kapasitas 4 orang, Frame Aloy" },
-            { id: 3, nama: "Tenda", harga: 20000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/tenda%20single%20layer.jpg", desc: "Tenda Single layer, Kapasitas 4 orang, Frame Alo" },
-            { id: 4, nama: "Cerier Consina Terabi", harga: 20000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/terabi.jpg", desc: "Kapasitas 60Liter, Include Raincover" },
-            { id: 5, nama: "Cerier Antarestar Ranger", harga: 20000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/Antarestar1.png", desc: "Kapasitas 65Liter, Include Raincover" },
-            { id: 6, nama: "Cerier CO-TREX TENGGARONG", harga: 20000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/Syaratketentuan.png", desc: "Kapasitas 60Liter, include Raincover" },
-            { id: 7, nama: "Irco Polar Series", harga: 10000, stok: 8, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/sb.jpg", desc: "Ada yang include bantal ada yang tidak" },
-            { id: 8, nama: "HeadLamp", harga: 5000, stok: 5, img: "../images/PXL_20260830_120830129.MP.jpg", desc: "Ada Yang Pakai Batrai, Ada yang pakai Charger Type B(cas-casan HP Biasa)" },
-            { id: 9, nama: "Matras Outdoor", harga: 5000, stok: 8, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/matras.jpg", desc: "Warna Hitam / Warna Biru" },
-            { id: 10, nama: "Trecking Pole Naturhike", harga: 5000, stok: 2, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/treking%20pole.jpg", desc: "Panjang 100 cm/ Panjang 135cm Warna Biru" },
-            { id: 11, nama: "Coking Set", harga: 10000, stok: 2, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/cokingset%201jpg.jpg", desc: "Isi 2 Set Panci,Include Wadah" },
-            { id: 12, nama: "Kompor Portable", harga: 10000, stok: 3, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/kompor%20portable.jpg", desc: "Include Wadah" },
-            { id: 13, nama: "Gas Kaleng", harga: 10000, stok: 4, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/gas.jpg", desc: "Menyediakan Isi ulang Gas, Jika mau isi ulang gas kaleng bekas kaleng jgn dibuang" },
-            { id: 14, nama: "Kursi Outdoor Speed", harga: 15000, stok: 2, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/arival.jpg", desc: "Warna Coklat List Orange Ukuran XXL" },
-            { id: 15, nama: "Kursi Outdoor Speed", harga: 15000, stok: 2, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/coklat.jpg", desc: "Warna Coklat Ukuran XXL" },
-            { id: 16, nama: "Meja Outdoor Speed", harga: 10000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/meja%20speed.jpg", desc: "Warna Coklat Ukuran XXL" },
-            { id: 17, nama: "Jaket Gunung", harga: 20000, stok: 0, img: "https://github.com/Akbarbtg445/Alat-yang-disewakan/blob/main/jaket.jpeg?raw=true", desc: "Ukuran XL" },
-            { id: 18, nama: "Sepatu Trail 910 Yuza Evo", harga: 30000, stok: 1, img: "../images/yuza.jpeg", desc: "Ukuran 44 Warna Abu-Abu" },
-            { id: 19, nama: "Sepatu Trail", harga: 30000, stok: 0, img: "../images/acg.jpeg", desc: "Ukuran 44 Warna Putih" },
+            { id: 1, kategori: "Tenda", nama: "Tenda Baseway Pavilo", harga: 35000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/Tenda%20Pavilo.png", desc: "Tenda Double layer, Kapasitas 4 orang, Frame Alloy" },
+            { id: 2, kategori: "Tenda", nama: "Tenda WildShell JayaDipa", harga: 35000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/tenda%20wild%20shel.png", desc: "Tenda Double layer, Kapasitas 4 orang, Frame Alloy" },
+            { id: 3, kategori: "Tenda", nama: "Tenda Single Layer", harga: 20000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/tenda%20single%20layer.jpg", desc: "Tenda Single layer, Kapasitas 4 orang, Frame Alloy" },
+            { id: 4, kategori: "Carrier", nama: "Carrier Consina Terabi", harga: 20000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/terabi.jpg", desc: "Kapasitas 60 Liter, Include Raincover" },
+            { id: 5, kategori: "Carrier", nama: "Carrier Antarestar Ranger", harga: 20000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/Antarestar1.png", desc: "Kapasitas 65 Liter, Include Raincover" },
+            { id: 6, kategori: "Carrier", nama: "Carrier CO-TREX Tenggarong", harga: 20000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/Syaratketentuan.png", desc: "Kapasitas 60 Liter, Include Raincover" },
+            { id: 7, kategori: "Tidur & Matras", nama: "Sleeping Bag Irco Polar Series", harga: 10000, stok: 8, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/sb.jpg", desc: "Ada yang include bantal ada yang tidak" },
+            { id: 8, kategori: "Hiking & Sepatu", nama: "Headlamp Outdoor", harga: 5000, stok: 5, img: "../images/PXL_20260830_120830129.MP.jpg", desc: "Tersedia tipe baterai & charger Micro USB (Type B)" },
+            { id: 9, kategori: "Tidur & Matras", nama: "Matras Outdoor", harga: 5000, stok: 8, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/matras.jpg", desc: "Warna Hitam / Warna Biru" },
+            { id: 10, kategori: "Hiking & Sepatu", nama: "Trekking Pole Naturehike", harga: 5000, stok: 2, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/treking%20pole.jpg", desc: "Panjang 100 cm / 135 cm, Warna Biru" },
+            { id: 11, kategori: "Masak & Logistik", nama: "Cooking Set (Nesting)", harga: 10000, stok: 2, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/cokingset%201jpg.jpg", desc: "Isi 2 Set Panci, Include Wadah" },
+            { id: 12, kategori: "Masak & Logistik", nama: "Kompor Portable", harga: 10000, stok: 3, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/kompor%20portable.jpg", desc: "Include Wadah" },
+            { id: 13, kategori: "Masak & Logistik", nama: "Gas Kaleng (Refill)", harga: 10000, stok: 4, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/gas.jpg", desc: "Menyediakan isi ulang gas, kaleng bekas harap tidak dibuang" },
+            { id: 14, kategori: "Masak & Logistik", nama: "Kursi Outdoor Speed (List Orange)", harga: 15000, stok: 2, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/arival.jpg", desc: "Warna Coklat List Orange, Ukuran XXL" },
+            { id: 15, kategori: "Masak & Logistik", nama: "Kursi Outdoor Speed (Coklat)", harga: 15000, stok: 2, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/coklat.jpg", desc: "Warna Coklat, Ukuran XXL" },
+            { id: 16, kategori: "Masak & Logistik", nama: "Meja Outdoor Speed", harga: 10000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/meja%20speed.jpg", desc: "Warna Coklat, Ukuran XXL" },
+            { id: 17, kategori: "Hiking & Sepatu", nama: "Jaket Gunung", harga: 20000, stok: 0, img: "https://github.com/Akbarbtg445/Alat-yang-disewakan/blob/main/jaket.jpeg?raw=true", desc: "Ukuran XL" },
+            { id: 18, kategori: "Hiking & Sepatu", nama: "Sepatu Trail 910 Yuza Evo", harga: 30000, stok: 1, img: "../images/yuza.jpeg", desc: "Ukuran 44, Warna Abu-Abu" },
+            { id: 19, kategori: "Hiking & Sepatu", nama: "Sepatu Trail Putih", harga: 30000, stok: 0, img: "../images/acg.jpeg", desc: "Ukuran 44, Warna Putih" }
         ];
 
-        let cart = {};
+        const cart = {};
+        alatOutdoor.forEach(a => { cart[a.id] = 0; });
 
-        // Fungsi Sanitasi XSS
-        function escapeHTML(str) {
-            if (!str) return '';
-            return String(str).replace(/[&<>'"]/g, 
-                tag => ({
-                    '&': '&amp;',
-                    '<': '&lt;',
-                    '>': '&gt;',
-                    "'": '&#39;',
-                    '"': '&quot;'
-                }[tag])
-            );
+        let activeCategory = 'Semua';
+        let searchQuery = '';
+
+        // Set batas minimal tanggal sewa = hari ini
+        const tglInput = document.getElementById('tglSewa');
+        const todayStr = new Date().toLocaleDateString('en-CA');
+        tglInput.min = todayStr;
+        tglInput.value = todayStr;
+
+        function updateReturnDateInfo() {
+            const tglVal = tglInput.value;
+            const durasi = parseInt(document.getElementById('durasiSewa').value, 10) || 1;
+            const infoEl = document.getElementById('infoTglKembali');
+            if (!tglVal) {
+                infoEl.textContent = '';
+                return;
+            }
+            const tglKembali = new Date(tglVal + 'T00:00:00');
+            tglKembali.setDate(tglKembali.getDate() + durasi);
+            const formatOpts = { day: 'numeric', month: 'long', year: 'numeric' };
+            infoEl.textContent = `Estimasi pengembalian: ${tglKembali.toLocaleDateString('id-ID', formatOpts)} (maks. 21.00 WIB)`;
         }
 
-        // Cek Sesi Akun & Isi Otomatis Form Penyewa
         async function cekSesiAkun() {
             const banner = document.getElementById('userStatusBanner');
-            const { data: { user } } = await _supabase.auth.getUser();
+            const { data: { user } } = await supabase.auth.getUser();
 
             if (user) {
                 const meta = user.user_metadata || {};
@@ -156,129 +151,210 @@
                     <span>⛺ Masuk sebagai <strong>${escapeHTML(namaAkun || user.email)}</strong></span>
                     <div style="display: flex; gap: 8px; align-items: center;">
                         <a href="riwayat.html" style="background: #1e5631; color: white; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Riwayat Sewa</a>
-                        <button type="button" onclick="logoutAkun()" style="background: #e06d3b; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">Keluar</button>
+                        <a href="profil.html" style="background: #172e34; color: white; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-weight: 600;">Profil</a>
                     </div>
                 `;
             } else {
+                const loginTarget = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
                 banner.innerHTML = `
-                    <span>Ingin data penyewa terisi otomatis & riwayat tercatat?</span>
-                    <a href="login.html" style="background: #ed8805; color: white; text-decoration: none; padding: 6px 14px; border-radius: 6px; font-weight: 600;">Masuk / Daftar</a>
+                    <span>Ingin data penyewa terisi otomatis &amp; riwayat sewa tercatat di akunmu?</span>
+                    <a href="${loginTarget}" style="background: #ed8805; color: white; text-decoration: none; padding: 6px 14px; border-radius: 6px; font-weight: 600;">Masuk / Daftar</a>
                 `;
             }
         }
 
-        async function logoutAkun() {
-            await _supabase.auth.signOut();
-            window.location.reload();
+        function renderKatalog() {
+            const katalogList = document.getElementById('katalogList');
+            const filtered = alatOutdoor.filter(alat => {
+                const matchCat = activeCategory === 'Semua' || alat.kategori === activeCategory;
+                const q = searchQuery.toLowerCase();
+                const matchSearch = !q || alat.nama.toLowerCase().includes(q) || alat.desc.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                katalogList.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #64748b; padding: 36px 0;">Alat tidak ditemukan untuk pencarian "${escapeHTML(searchQuery)}".</p>`;
+                return;
+            }
+
+            katalogList.innerHTML = filtered.map(alat => {
+                const namaAman = escapeHTML(alat.nama);
+                const descAman = escapeHTML(alat.desc);
+                const imgAman = escapeHTML(safeUrl(alat.img, '../images/heya%20logo.jpeg'));
+                const habis = alat.stok <= 0;
+                const currentQty = cart[alat.id] || 0;
+
+                return `
+                    <div class="card">
+                        <div>
+                            <img src="${imgAman}" alt="${namaAman}" loading="lazy">
+                            <div style="margin-top: 10px;">
+                                <span class="stok-badge ${habis ? 'stok-habis' : 'stok-ada'}">
+                                    ${habis ? 'Stok Habis' : `Stok: ${alat.stok}`}
+                                </span>
+                            </div>
+                            <h3 style="font-size: 1rem; margin: 4px 0 5px;">${namaAman}</h3>
+                            <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">${descAman}</p>
+                        </div>
+                        <div>
+                            <p style="font-weight: bold; color: #ed8805; margin: 0;">Rp ${alat.harga.toLocaleString('id-ID')}/hari</p>
+                            <div class="quantity-control">
+                                <button type="button" class="btn-qty" data-id="${alat.id}" data-delta="-1" ${habis ? 'disabled' : ''}>-</button>
+                                <span class="qty-value" id="qty-${alat.id}">${currentQty}</span>
+                                <button type="button" class="btn-qty" data-id="${alat.id}" data-delta="1" ${habis ? 'disabled' : ''}>+</button>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
         }
 
-        cekSesiAkun();
+        function updateOrderSummary() {
+            const durasi = parseInt(document.getElementById('durasiSewa').value, 10) || 1;
+            const summaryEl = document.getElementById('orderSummaryContent');
+            let totalItem = 0;
+            let grandTotal = 0;
+            const rows = [];
 
-        // RENDER KATALOG DENGAN AMAN
-        const katalogList = document.getElementById('katalogList');
-        alatOutdoor.forEach(alat => {
-            cart[alat.id] = 0;
-            const namaAman = escapeHTML(alat.nama);
-            const descAman = escapeHTML(alat.desc);
-            const imgAman = escapeHTML(alat.img);
-
-            katalogList.innerHTML += `
-                <div class="card" style="background: white; padding: 15px; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <img src="${imgAman}" alt="${namaAman}" style="width:100%; height: 140px; object-fit: contain; border-radius: 8px;">
-                        <h3 style="font-size: 1rem; margin: 10px 0 5px;">${namaAman}</h3>
-                        <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">${descAman}</p>
-                    </div>
-                    <div>
-                        <p style="font-weight: bold; color: #ed8805;">Rp ${alat.harga.toLocaleString('id-ID')}/hari</p>
-                        <div class="quantity-control">
-                            <button class="btn-qty" onclick="updateQty(${alat.id}, -1)">-</button>
-                            <span class="qty-value" id="qty-${alat.id}">0</span>
-                            <button class="btn-qty" onclick="updateQty(${alat.id}, 1)">+</button>
+            alatOutdoor.forEach(alat => {
+                const qty = cart[alat.id] || 0;
+                if (qty > 0) {
+                    totalItem += qty;
+                    const subtotal = alat.harga * qty * durasi;
+                    grandTotal += subtotal;
+                    rows.push(`
+                        <div class="summary-row">
+                            <span>${escapeHTML(alat.nama)} (${qty}x · ${durasi} hari)</span>
+                            <strong>Rp ${subtotal.toLocaleString('id-ID')}</strong>
                         </div>
+                    `);
+                }
+            });
+
+            document.getElementById('cartCount').innerText = totalItem;
+            const floatingCart = document.getElementById('floatingCart');
+            if (totalItem > 0) {
+                floatingCart.classList.add('is-visible');
+                floatingCart.classList.add('cart-pop');
+                setTimeout(() => floatingCart.classList.remove('cart-pop'), 220);
+            } else {
+                floatingCart.classList.remove('is-visible');
+            }
+
+            if (rows.length === 0) {
+                summaryEl.innerHTML = 'Belum ada alat yang dipilih. Gunakan tombol <strong>+</strong> pada katalog di atas.';
+            } else {
+                summaryEl.innerHTML = `
+                    ${rows.join('')}
+                    <div class="summary-total">
+                        <span>Total Estimasi (${durasi} Hari)</span>
+                        <span>Rp ${grandTotal.toLocaleString('id-ID')}</span>
                     </div>
-                </div>`;
-        });
+                `;
+            }
+        }
 
         function updateQty(id, delta) {
             const alat = alatOutdoor.find(item => item.id === id);
-            let newVal = cart[id] + delta;
-            
+            if (!alat) return;
+            const newVal = (cart[id] || 0) + delta;
+
             if (newVal >= 0 && newVal <= alat.stok) {
                 cart[id] = newVal;
-                document.getElementById(`qty-${id}`).innerText = newVal;
-                hitungTotalKeranjang();
+                const qtyEl = document.getElementById(`qty-${id}`);
+                if (qtyEl) qtyEl.innerText = newVal;
+                updateOrderSummary();
             } else if (newVal > alat.stok) {
                 alert(`Maaf, sisa stok ${alat.nama} hanya ${alat.stok} unit.`);
             }
         }
 
-        function hitungTotalKeranjang() {
-            let total = 0;
-            Object.values(cart).forEach(qty => total += qty);
-            document.getElementById('cartCount').innerText = total;
-        }
+        document.getElementById('katalogList').addEventListener('click', (e) => {
+            const btn = e.target.closest('.btn-qty');
+            if (!btn || btn.disabled) return;
+            const id = parseInt(btn.getAttribute('data-id'), 10);
+            const delta = parseInt(btn.getAttribute('data-delta'), 10);
+            updateQty(id, delta);
+        });
 
-        function scrollToForm() {
-            document.getElementById('namaPenyewa').scrollIntoView({ behavior: 'smooth' });
-        }
+        document.getElementById('searchAlat').addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderKatalog();
+        });
 
-        function filterNama(input) {
-            input.value = input.value.replace(/[^a-zA-Z\s]/g, '');
-        }
+        document.getElementById('categoryPills').addEventListener('click', (e) => {
+            const pill = e.target.closest('.cat-pill');
+            if (!pill) return;
+            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            activeCategory = pill.getAttribute('data-cat');
+            renderKatalog();
+        });
 
-        function filterAngka(input) {
-            input.value = input.value.replace(/[^0-9]/g, '');
-        }
+        document.getElementById('floatingCart').addEventListener('click', () => {
+            document.getElementById('formSewaCard').scrollIntoView({ behavior: 'smooth' });
+        });
 
-        function filterAlamat(input) {
-            input.value = input.value.replace(/[^a-zA-Z0-9\s]/g, '');
-        }
+        tglInput.addEventListener('change', updateReturnDateInfo);
+        document.getElementById('durasiSewa').addEventListener('change', () => {
+            updateReturnDateInfo();
+            updateOrderSummary();
+        });
 
-        async function prosesSewaSemua() {
+        document.getElementById('namaPenyewa').addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/[^a-zA-Z\s]/g, '');
+        });
+        document.getElementById('hpPenyewa').addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        });
+        document.getElementById('alamatPenyewa').addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/[^a-zA-Z0-9\s.,/\-()]/g, '');
+        });
+
+        document.getElementById('btnSewa').addEventListener('click', async () => {
             const nama = document.getElementById('namaPenyewa').value.trim();
             const hp = document.getElementById('hpPenyewa').value.trim();
-            const tgl = document.getElementById('tglSewa').value;
+            const tgl = tglInput.value;
+            const durasi = parseInt(document.getElementById('durasiSewa').value, 10) || 1;
             const alamat = document.getElementById('alamatPenyewa').value.trim();
 
-            let itemTerpilih = [];
+            const itemTerpilih = [];
             let totalHarga = 0;
 
             alatOutdoor.forEach(alat => {
-                let qty = cart[alat.id];
+                const qty = cart[alat.id] || 0;
                 if (qty > 0) {
-                    itemTerpilih.push({ nama: alat.nama, jumlah: qty, subtotal: alat.harga * qty });
-                    totalHarga += (alat.harga * qty);
+                    const subtotal = alat.harga * qty * durasi;
+                    const labelAlat = durasi > 1 ? `${alat.nama} (${durasi} hari)` : alat.nama;
+                    itemTerpilih.push({ nama: labelAlat, jumlah: qty, subtotal });
+                    totalHarga += subtotal;
                 }
             });
 
             if (!nama || !hp || !tgl || itemTerpilih.length === 0) {
-                alert("Lengkapi data penyewa dan pilih minimal 1 alat outdoor!");
+                alert("Lengkapi nama, nomor WhatsApp, tanggal ambil, dan pilih minimal 1 alat outdoor!");
+                return;
+            }
+            if (tgl < todayStr) {
+                alert("Tanggal sewa tidak boleh di masa lalu.");
+                return;
+            }
+            if (!/^[a-zA-Z\s]+$/.test(nama)) {
+                alert("Format nama salah! Hanya huruf dan spasi yang diperbolehkan.");
+                return;
+            }
+            if (!/^[0-9]{9,15}$/.test(hp)) {
+                alert("Nomor WhatsApp harus berupa 9–15 digit angka.");
                 return;
             }
 
-            const regexNama = /^[a-zA-Z\s]+$/;
-            const regexHp = /^[0-9]+$/;
-            const regexAlamat = /^[a-zA-Z0-9\s]+$/;
-
-            if (!regexNama.test(nama)) {
-                alert("Format nama salah! Tidak boleh menggunakan simbol atau angka.");
-                return;
-            }
-            if (!regexHp.test(hp)) {
-                alert("Format nomor HP salah! Hanya boleh berisi angka.");
-                return;
-            }
-            if (alamat && !regexAlamat.test(alamat)) {
-                alert("Format alamat salah! Harap hapus simbol (seperti koma, titik, strip, dll).");
-                return;
-            }
+            const btn = document.getElementById('btnSewa');
+            btn.disabled = true;
+            btn.textContent = 'Menyimpan pesanan...';
 
             try {
-                const { data: { user } } = await _supabase.auth.getUser();
+                const { data: { user } } = await supabase.auth.getUser();
 
-                // Simpan data ke database Supabase
-                const { error } = await _supabase.from('Pesanan').insert([{
+                const { error } = await supabase.from('Pesanan').insert([{
                     user_id: user ? user.id : null,
                     nama_penyewa: nama,
                     nomor_hp: hp,
@@ -290,14 +366,17 @@
                 if (error) throw error;
 
                 const opsiTgl = { day: 'numeric', month: 'long', year: 'numeric' };
-                const tglFormat = new Date(tgl).toLocaleDateString('id-ID', opsiTgl);
+                const tglAmbilObj = new Date(tgl + 'T00:00:00');
+                const tglKembaliObj = new Date(tgl + 'T00:00:00');
+                tglKembaliObj.setDate(tglKembaliObj.getDate() + durasi);
 
                 let teksWA = `*NOTIFIKASI BOOKING HEYACAMP* ⛺\n`;
                 teksWA += `=========================\n\n`;
                 teksWA += `*Data Penyewa:*\n`;
                 teksWA += `• Nama: ${nama}\n`;
                 teksWA += `• No. HP: ${hp}\n`;
-                teksWA += `• Tgl Sewa: ${tglFormat}\n`;
+                teksWA += `• Tgl Ambil: ${tglAmbilObj.toLocaleDateString('id-ID', opsiTgl)}\n`;
+                teksWA += `• Durasi: ${durasi} Hari (Kembali ${tglKembaliObj.toLocaleDateString('id-ID', opsiTgl)})\n`;
                 teksWA += `• Alamat: ${alamat || '-'}\n\n`;
                 teksWA += `*Daftar Alat Yang Disewa:*\n`;
 
@@ -311,16 +390,21 @@
                 teksWA += `---------------------------------\n\n`;
                 teksWA += `Mohon segera dikonfirmasi ya Admin HeyaCamp! 🙏`;
 
-                const nomorAdminHeyaCamp = "6285641039650"; 
-
+                const nomorAdminHeyaCamp = "6285641039650";
                 alert("Pesanan berhasil masuk ke sistem! Mengalihkan ke WhatsApp Admin...");
-
-                window.open(`https://wa.me/${nomorAdminHeyaCamp}?text=${encodeURIComponent(teksWA)}`, '_blank');
-
+                window.open(`https://wa.me/${nomorAdminHeyaCamp}?text=${encodeURIComponent(teksWA)}`, '_blank', 'noopener,noreferrer');
             } catch (err) {
                 alert("Error saat menyimpan pesanan: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Sewa Sekarang';
             }
-        }
+        });
+
+        cekSesiAkun();
+        renderKatalog();
+        updateReturnDateInfo();
+        updateOrderSummary();
     </script>
     <script type="module" src="../scripts/nav-auth.js"></script>
 </body>

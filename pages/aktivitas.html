@@ -3,73 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aktivitas Komunitas - HeyaCamp</title>
+    <title>Aktivitas Komunitas — HeyaCamp</title>
+    <meta name="description" content="Bagikan cerita camping, hiking, review alat, dan momen petualangan bersama komunitas HeyaCamp.">
+    <link rel="icon" type="image/jpeg" href="../images/heya%20logo.jpeg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../styles/aktivitas.css"> 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script type="module" src="../scripts/auth-guard.js"></script>
+    <link rel="stylesheet" href="../styles/aktivitas.css">
     <link rel="stylesheet" href="../styles/navbar.css">
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="nav-pill">
-            <a href="../index.html" class="nav-logo" title="HeyaCamp">
-                <img src="https://i.pinimg.com/736x/63/f7/b9/63f7b9e05066366fc3a65f4c3ae9eebd.jpg" alt="Logo HeyaCamp">
-            </a>
-
-            <ul class="nav-links">
-                <li><a href="../index.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
-
-                <li class="nav-dropdown">
-                    <a href="katalog.html">
-                        <i class="fa-solid fa-campground"></i> Sewa Alat <i class="fa-solid fa-chevron-down caret"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a href="katalog.html"><i class="fa-solid fa-tent"></i> Katalog Alat</a></li>
-                        <li><a href="boking.html"><i class="fa-solid fa-mountain"></i> Alat Sedang Disewa</a></li>
-                        <li><a href="cara sewa.html"><i class="fa-solid fa-book-open"></i> Cara Sewa</a></li>
-                        <li><a href="lokasi.html"><i class="fa-solid fa-map-location-dot"></i> Lokasi Basecamp</a></li>
-                    </ul>
-                </li>
-
-                <li><a href="komunitas.html"><i class="fa-regular fa-user"></i> Komunitas</a></li>
-                <li>
-                    <a href="ca.html">
-                        <i class="fa-solid fa-tent"></i>
-                        <span class="text-stack"><span>Camp</span><span>Area</span></span>
-                    </a>
-                </li>
-                <li><a href="ak.html"><i class="fa-regular fa-calendar"></i> Acara</a></li>
-                <li><a href="nonton.html"><i class="fa-regular fa-circle-play"></i> Nonton</a></li>
-            </ul>
-
-            <div class="nav-profile-wrapper" id="navProfileContainer"></div>
-        </div>
-    </nav>
-
-    <div class="mobile-nav">
-        <a href="../index.html" class="mobile-nav-item">
-            <i class="fa-solid fa-house"></i>
-            <span>Beranda</span>
-        </a>
-        <a href="katalog.html" class="mobile-nav-item">
-            <i class="fa-solid fa-campground"></i>
-            <span>Sewa</span>
-        </a>
-        <a href="komunitas.html" class="mobile-nav-item">
-            <i class="fa-regular fa-user"></i>
-            <span>Komunitas</span>
-        </a>
-        <a href="aktivitas.html" class="mobile-nav-item">
-            <i class="fa-solid fa-wave-square"></i>
-            <span>Aktivitas</span>
-        </a>
-        <a href="ca.html" class="mobile-nav-item">
-            <i class="fa-solid fa-tent"></i>
-            <span>Area</span>
-        </a>
-    </div>
+    <nav class="navbar"></nav>
+    <div class="mobile-nav"></div>
 
     <main class="container">
         <div class="header-komunitas">
@@ -122,100 +66,105 @@
         </div>
     </main>
 
-    <script>
-    const supabaseUrl = 'https://thksrgevzinamnbhdrqz.supabase.co'; 
-    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRoa3NyZ2V2emluYW1uYmhkcnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2NDg5MjYsImV4cCI6MjA5NDIyNDkyNn0.VnAlU6B-ZXMta1cbB9scN2eBQbCkabg_98mJCw5j9ek'; 
-    const { createClient } = supabase;
-    const _supabase = createClient(supabaseUrl, supabaseKey);
+    <script type="module">
+        import { supabase, escapeHTML, safeUrl, convertGoogleDriveUrl } from '../scripts/auth.js';
 
-    async function fetchActivities() {
-        const grid = document.getElementById('activityGrid');
-        try {
-            const { data: activities, error } = await _supabase
-                .from('Aktivitas')
-                .select('*')
-                .order('created_at', { ascending: false });
+        async function fetchActivities() {
+            const grid = document.getElementById('activityGrid');
+            try {
+                const { data: activities, error } = await supabase
+                    .from('Aktivitas')
+                    .select('*')
+                    .order('created_at', { ascending: false });
 
-            if (error) throw error;
+                if (error) throw error;
 
-            if (activities && activities.length > 0) {
-                let html = '';
-                activities.forEach(act => {
-                    const formattedDate = new Date(act.activity_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-                    html += `
-                    <a href="detail-postingan.html?id=${act.id}" class="activity-card-link" data-category="${act.category}" style="text-decoration: none; color: inherit;">
-                        <div class="activity-card">
-                            <div class="card-img-wrapper">
-                                <img src="${act.photo_url || 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=800'}" alt="${act.title}">
-                                <div class="card-tags">
-                                    <span class="tag-community">${act.community_name}</span>
-                                    <span class="tag-location"><i class="fa-solid fa-location-dot"></i> ${act.location}</span>
+                if (activities && activities.length > 0) {
+                    grid.innerHTML = activities.map(act => {
+                        const formattedDate = new Date(act.activity_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+                        const safeId = escapeHTML(act.id);
+                        const safeCat = escapeHTML(act.category);
+                        const safeTitle = escapeHTML(act.title);
+                        const safeComm = escapeHTML(act.community_name);
+                        const safeLoc = escapeHTML(act.location);
+                        const safePhoto = escapeHTML(safeUrl(convertGoogleDriveUrl(act.photo_url), 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=800'));
+
+                        return `
+                        <a href="detail-postingan.html?id=${safeId}" class="activity-card-link" data-category="${safeCat}" style="text-decoration: none; color: inherit;">
+                            <div class="activity-card">
+                                <div class="card-img-wrapper">
+                                    <img src="${safePhoto}" alt="${safeTitle}" loading="lazy">
+                                    <div class="card-tags">
+                                        <span class="tag-community">${safeComm}</span>
+                                        <span class="tag-location"><i class="fa-solid fa-location-dot"></i> ${safeLoc}</span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">${safeTitle}</h3>
+                                    <div class="card-date"><i class="fa-regular fa-calendar"></i> ${escapeHTML(formattedDate)}</div>
                                 </div>
                             </div>
-                            <div class="card-content">
-                                <h3 class="card-title">${act.title}</h3>
-                                <div class="card-date"><i class="fa-regular fa-calendar"></i> ${formattedDate}</div>
-                            </div>
-                        </div>
-                    </a>`;
-                });
-                grid.innerHTML = html;
-            } else {
-                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #94a3b8; padding: 50px;">Belum ada aktivitas.</p>';
+                        </a>`;
+                    }).join('');
+                } else {
+                    grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #94a3b8; padding: 50px;">Belum ada aktivitas.</p>';
+                }
+            } catch (err) {
+                grid.innerHTML = `<p style="text-align: center; color: red;">Gagal memuat data: ${escapeHTML(err.message)}</p>`;
             }
-        } catch (err) {
-            grid.innerHTML = `<p style="text-align: center; color: red;">Gagal memuat data.</p>`;
         }
-    }
 
-    async function fetchRegions() {
-        const filterRegion = document.getElementById('filterRegion');
-        try {
-            const { data, error } = await _supabase.from('Komunitas').select('nama');
-            if (error) throw error;
-            if (data) {
-                let html = '<option value="">Semua Region</option>';
-                data.forEach(item => { html += `<option value="${item.nama}">${item.nama}</option>`; });
-                filterRegion.innerHTML = html;
-            }
-        } catch (err) { console.error(err); }
-    }
+        async function fetchRegions() {
+            const filterRegion = document.getElementById('filterRegion');
+            try {
+                const { data, error } = await supabase.from('Komunitas').select('nama');
+                if (error) throw error;
+                if (data) {
+                    let html = '<option value="">Semua Region</option>';
+                    data.forEach(item => {
+                        const safeNama = escapeHTML(item.nama);
+                        html += `<option value="${safeNama}">${safeNama}</option>`;
+                    });
+                    filterRegion.innerHTML = html;
+                }
+            } catch (err) { console.error(err); }
+        }
 
-    function setupFilters() {
-        const searchInput = document.getElementById('searchInput');
-        const filterCategory = document.getElementById('filterCategory');
-        const filterRegion = document.getElementById('filterRegion');
+        function setupFilters() {
+            const searchInput = document.getElementById('searchInput');
+            const filterCategory = document.getElementById('filterCategory');
+            const filterRegion = document.getElementById('filterRegion');
 
-        const runFilter = () => {
-            const searchTerm = searchInput.value.toLowerCase();
-            const categoryTerm = filterCategory.value;
-            const regionTerm = filterRegion.value;
-            const cards = document.querySelectorAll('.activity-card-link');
-            
-            cards.forEach(card => {
-                const title = card.querySelector('.card-title').innerText.toLowerCase();
-                const location = card.querySelector('.tag-location').innerText.toLowerCase();
-                const category = card.getAttribute('data-category'); 
-                const region = card.querySelector('.tag-community').innerText;
+            const runFilter = () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                const categoryTerm = filterCategory.value;
+                const regionTerm = filterRegion.value;
+                const cards = document.querySelectorAll('.activity-card-link');
 
-                const matchesSearch = title.includes(searchTerm) || location.includes(searchTerm);
-                const matchesCategory = categoryTerm === "" || category === categoryTerm;
-                const matchesRegion = regionTerm === "" || region === regionTerm;
+                cards.forEach(card => {
+                    const title = card.querySelector('.card-title').innerText.toLowerCase();
+                    const location = card.querySelector('.tag-location').innerText.toLowerCase();
+                    const category = card.getAttribute('data-category');
+                    const region = card.querySelector('.tag-community').innerText;
 
-                card.style.display = (matchesSearch && matchesCategory && matchesRegion) ? "block" : "none";
-            });
-        };
+                    const matchesSearch = title.includes(searchTerm) || location.includes(searchTerm);
+                    const matchesCategory = categoryTerm === "" || category === categoryTerm;
+                    const matchesRegion = regionTerm === "" || region === regionTerm;
 
-        searchInput.addEventListener('input', runFilter);
-        filterCategory.addEventListener('change', runFilter);
-        filterRegion.addEventListener('change', runFilter);
-    }
+                    card.style.display = (matchesSearch && matchesCategory && matchesRegion) ? "block" : "none";
+                });
+            };
 
-    document.addEventListener('DOMContentLoaded', async () => {
-        await fetchActivities();
-        await fetchRegions();
-        setupFilters();
-    });
+            searchInput.addEventListener('input', runFilter);
+            filterCategory.addEventListener('change', runFilter);
+            filterRegion.addEventListener('change', runFilter);
+        }
+
+        (async () => {
+            await fetchActivities();
+            await fetchRegions();
+            setupFilters();
+        })();
     </script>
     <script type="module" src="../scripts/nav-auth.js"></script>
 </body>

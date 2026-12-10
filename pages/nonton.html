@@ -3,98 +3,196 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HeyaCamp - Nonton</title>
-    <!-- FontAwesome untuk Ikon -->
+    <title>Nonton &amp; Tips Pendakian — HeyaCamp</title>
+    <meta name="description" content="Tonton dokumentasi pendakian, vlog camping, tips packing carrier, dan panduan memilih tenda dari HeyaCamp.">
+    <link rel="icon" type="image/jpeg" href="../images/heya%20logo.jpeg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <!-- Menyambungkan ke file CSS -->
     <link rel="stylesheet" href="../styles/nonton.css">
-    <script type="module" src="../scripts/auth-guard.js"></script>
     <link rel="stylesheet" href="../styles/navbar.css">
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="nav-pill">
-            <a href="../index.html" class="nav-logo" title="HeyaCamp">
-                <img src="https://i.pinimg.com/736x/63/f7/b9/63f7b9e05066366fc3a65f4c3ae9eebd.jpg" alt="Logo HeyaCamp">
-            </a>
+    <nav class="navbar"></nav>
+    <div class="mobile-nav"></div>
 
-            <ul class="nav-links">
-                <li><a href="../index.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
-
-                <li class="nav-dropdown">
-                    <a href="katalog.html">
-                        <i class="fa-solid fa-campground"></i> Sewa Alat <i class="fa-solid fa-chevron-down caret"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a href="katalog.html"><i class="fa-solid fa-tent"></i> Katalog Alat</a></li>
-                        <li><a href="boking.html"><i class="fa-solid fa-mountain"></i> Alat Sedang Disewa</a></li>
-                        <li><a href="cara sewa.html"><i class="fa-solid fa-book-open"></i> Cara Sewa</a></li>
-                        <li><a href="lokasi.html"><i class="fa-solid fa-map-location-dot"></i> Lokasi Basecamp</a></li>
-                    </ul>
-                </li>
-
-                <li><a href="komunitas.html"><i class="fa-regular fa-user"></i> Komunitas</a></li>
-                <li>
-                    <a href="ca.html">
-                        <i class="fa-solid fa-tent"></i>
-                        <span class="text-stack"><span>Camp</span><span>Area</span></span>
-                    </a>
-                </li>
-                <li><a href="ak.html"><i class="fa-regular fa-calendar"></i> Acara</a></li>
-                <li><a href="nonton.html"><i class="fa-regular fa-circle-play"></i> Nonton</a></li>
-            </ul>
-
-            <div class="nav-profile-wrapper" id="navProfileContainer"></div>
-        </div>
-    </nav>
-    <div class="mobile-nav">
-        <a href="../index.html" class="mobile-nav-item">
-            <i class="fa-solid fa-house"></i>
-            <span>Beranda</span>
-        </a>
-        <a href="katalog.html" class="mobile-nav-item">
-            <i class="fa-solid fa-campground"></i>
-            <span>Sewa</span>
-        </a>
-        <a href="komunitas.html" class="mobile-nav-item">
-            <i class="fa-regular fa-user"></i>
-            <span>Komunitas</span>
-        </a>
-        <a href="aktivitas.html" class="mobile-nav-item">
-            <i class="fa-solid fa-wave-square"></i>
-            <span>Aktivitas</span>
-        </a>
-        <a href="ca.html" class="mobile-nav-item">
-            <i class="fa-solid fa-tent"></i>
-            <span>Area</span>
-        </a>
-    </div>
-
-    <!-- Hero Section -->
     <section class="hero-section">
         <div class="hero-content">
             <div class="badge">
-                <i class="fa-solid fa-star"></i> #1 CAMPING 
+                <i class="fa-solid fa-star"></i> #1 CAMPING
             </div>
-            
+
             <h1>Heya Camp</h1>
-            
-            <p>Dimana Kamu Bisa Melihat Perjalan kami Mendaki,Event Bersama Dan Juga Tips Seputar Dunia Pendakian.</p>
-            
+
+            <p>Dimana kamu bisa melihat perjalanan kami mendaki, keseruan event bersama, dan juga tips praktis seputar dunia pendakian.</p>
+
             <div class="button-group">
-                <button class="btn-nonton">
+                <button type="button" class="btn-nonton" id="btnMulaiNonton">
                     <i class="fa-solid fa-play"></i> Mulai Nonton
                 </button>
-                <button class="btn-selengkapnya">
+                <button type="button" class="btn-selengkapnya" id="btnSelengkapnya">
                     <i class="fa-solid fa-circle-info"></i> Selengkapnya
                 </button>
             </div>
         </div>
     </section>
 
+    <section class="video-section" id="videoSection">
+        <div class="video-section-header">
+            <div>
+                <h2>Cerita &amp; Edukasi Pendakian</h2>
+                <p>Pilih kategori tontonan untuk persiapan camping dan mendaki lebih aman.</p>
+            </div>
+            <div class="video-filters" id="videoFilters">
+                <button type="button" class="video-filter-btn active" data-cat="Semua">Semua</button>
+                <button type="button" class="video-filter-btn" data-cat="Tips & Gear">Tips &amp; Gear</button>
+                <button type="button" class="video-filter-btn" data-cat="Vlog Pendakian">Vlog Pendakian</button>
+                <button type="button" class="video-filter-btn" data-cat="Event Komunitas">Event Komunitas</button>
+            </div>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+    </section>
+
+    <section class="tips-box" id="tipsSection">
+        <div class="tips-card">
+            <h3><i class="fa-solid fa-compass" style="color:#ed8805;"></i> Checklist Cepat Sebelum Berangkat Camp</h3>
+            <div class="tips-list">
+                <div class="tip-item">
+                    <strong>1. Cek Kelengkapan Frame &amp; Pasak</strong>
+                    <p>Pastikan frame tenda, flysheet, dan pasak lengkap sebelum meninggalkan basecamp agar pemasangan di lokasi lancar.</p>
+                </div>
+                <div class="tip-item">
+                    <strong>2. Packing Anti-Basah</strong>
+                    <p>Lapisi isi carrier dengan trash bag sebelum memasukkan pakaian dan sleeping bag agar tetap kering saat hujan turun.</p>
+                </div>
+                <div class="tip-item">
+                    <strong>3. Bawa Lampu Cadangan</strong>
+                    <p>Siapkan headlamp dengan baterai penuh atau powerbank supaya aktivitas malam di camp area tetap nyaman.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalVideoTitle">
+        <div class="video-modal-content">
+            <div class="video-modal-top">
+                <strong id="modalVideoTitle">Memutar Video</strong>
+                <button type="button" id="closeVideoModal" aria-label="Tutup Video">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="video-embed-wrap">
+                <iframe id="videoIframe" src="" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { escapeHTML } from '../scripts/auth.js';
+
+        const videoList = [
+            {
+                id: 'v1',
+                kategori: 'Tips & Gear',
+                judul: 'Cara Pasang Tenda Double Layer dengan Cepat & Rapi',
+                deskripsi: 'Panduan singkat merangkai frame alloy, mengencangkan guyline, dan memasang flysheet anti rembes.',
+                thumb: '../images/IMG-20221231-WA0072.jpg',
+                youtubeId: '9N5pQ0x3l0k'
+            },
+            {
+                id: 'v2',
+                kategori: 'Tips & Gear',
+                judul: 'Teknik Packing Carrier 60L Supaya Punggung Tidak Pegal',
+                deskripsi: 'Urutan menata sleeping bag, kompor, tenda, dan logistik agar beban seimbang sepanjang jalur.',
+                thumb: '../images/a.jpeg',
+                youtubeId: 'dR2p6U-t6lU'
+            },
+            {
+                id: 'v3',
+                kategori: 'Vlog Pendakian',
+                judul: 'Cerita Camping Santai Bareng Komunitas HeyaCamp',
+                deskripsi: 'Momen ngopi sore, masak bareng di camp area, dan menikmati udara sejuk pegunungan Jawa Tengah.',
+                thumb: '../images/WhatsApp Image 2026-05-05 at 20.09.42.jpeg',
+                youtubeId: '5qap5aO4i9A'
+            },
+            {
+                id: 'v4',
+                kategori: 'Event Komunitas',
+                judul: 'Keseruan Fun Camp & Bersih Gunung Bersama',
+                deskripsi: 'Dokumentasi kegiatan sosial dan camping bareng anggota HeyaCamp regional Batang.',
+                thumb: '../images/ilul.jpeg',
+                youtubeId: 'jfKfPfyJRdk'
+            }
+        ];
+
+        let activeCat = 'Semua';
+
+        function renderVideos() {
+            const grid = document.getElementById('videoGrid');
+            const filtered = activeCat === 'Semua'
+                ? videoList
+                : videoList.filter(v => v.kategori === activeCat);
+
+            grid.innerHTML = filtered.map(v => `
+                <article class="video-card">
+                    <div class="video-thumb" data-yt="${escapeHTML(v.youtubeId)}" data-title="${escapeHTML(v.judul)}">
+                        <img src="${escapeHTML(v.thumb)}" alt="${escapeHTML(v.judul)}" loading="lazy">
+                        <div class="video-play-badge"><i class="fa-solid fa-circle-play"></i></div>
+                    </div>
+                    <div class="video-body">
+                        <span class="video-cat-tag">${escapeHTML(v.kategori)}</span>
+                        <h3>${escapeHTML(v.judul)}</h3>
+                        <p>${escapeHTML(v.deskripsi)}</p>
+                        <button type="button" class="video-watch-btn" data-yt="${escapeHTML(v.youtubeId)}" data-title="${escapeHTML(v.judul)}">
+                            <i class="fa-solid fa-play"></i> Tonton Sekarang
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openVideoModal(ytId, title) {
+            document.getElementById('modalVideoTitle').textContent = title;
+            document.getElementById('videoIframe').src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1`;
+            document.getElementById('videoModal').classList.add('open');
+        }
+
+        function closeVideoModal() {
+            document.getElementById('videoModal').classList.remove('open');
+            document.getElementById('videoIframe').src = '';
+        }
+
+        document.getElementById('btnMulaiNonton').addEventListener('click', () => {
+            document.getElementById('videoSection').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('btnSelengkapnya').addEventListener('click', () => {
+            document.getElementById('tipsSection').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('videoFilters').addEventListener('click', (e) => {
+            const btn = e.target.closest('.video-filter-btn');
+            if (!btn) return;
+            document.querySelectorAll('.video-filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCat = btn.getAttribute('data-cat');
+            renderVideos();
+        });
+
+        document.getElementById('videoGrid').addEventListener('click', (e) => {
+            const target = e.target.closest('[data-yt]');
+            if (!target) return;
+            openVideoModal(target.getAttribute('data-yt'), target.getAttribute('data-title'));
+        });
+
+        document.getElementById('closeVideoModal').addEventListener('click', closeVideoModal);
+        document.getElementById('videoModal').addEventListener('click', (e) => {
+            if (e.target.id === 'videoModal') closeVideoModal();
+        });
+
+        renderVideos();
+    </script>
     <script type="module" src="../scripts/nav-auth.js"></script>
 </body>
 </html>
