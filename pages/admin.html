@@ -127,13 +127,24 @@
   <script type="module">
     import { supabase, escapeHTML } from '../scripts/auth.js';
 
+    const ADMIN_EMAILS = ['akbarbtg445@gmail.com'];
     let cachedOrders = [];
 
     async function loadOrders() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return;
 
-      document.getElementById('adminInfo').textContent = `Masuk sebagai ${user.email}`;
+      if (!ADMIN_EMAILS.includes((user.email || '').toLowerCase())) {
+        document.getElementById('adminInfo').textContent = `Akses ditolak untuk ${user.email}`;
+        document.getElementById('adminOrderTable').innerHTML = `
+          <tr><td colspan="6" style="text-align:center; padding:32px; color:#dc2626; font-weight:700;">
+            Halaman ini khusus Admin Basecamp (${ADMIN_EMAILS.join(', ')}).<br><br>
+            <a href="../index.html" style="display:inline-block; background:#172e34; color:#fff; text-decoration:none; padding:9px 16px; border-radius:8px;">Kembali ke Beranda</a>
+          </td></tr>`;
+        return;
+      }
+
+      document.getElementById('adminInfo').textContent = `Masuk sebagai Admin: ${user.email}`;
 
       const tbody = document.getElementById('adminOrderTable');
       const { data, error } = await supabase
