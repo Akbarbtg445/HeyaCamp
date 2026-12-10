@@ -95,7 +95,7 @@
     <script type="module">
         import { supabase, escapeHTML, safeUrl } from '../scripts/auth.js';
 
-        const alatOutdoor = [
+        const defaultAlatOutdoor = [
             { id: 1, kategori: "Tenda", nama: "Tenda Baseway Pavilo", harga: 35000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/Tenda%20Pavilo.png", desc: "Tenda Double layer, Kapasitas 4 orang, Frame Alloy" },
             { id: 2, kategori: "Tenda", nama: "Tenda WildShell JayaDipa", harga: 35000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/tenda%20wild%20shel.png", desc: "Tenda Double layer, Kapasitas 4 orang, Frame Alloy" },
             { id: 3, kategori: "Tenda", nama: "Tenda Single Layer", harga: 20000, stok: 1, img: "https://akbarbtg445.github.io/Alat-yang-disewakan/tenda%20single%20layer.jpg", desc: "Tenda Single layer, Kapasitas 4 orang, Frame Alloy" },
@@ -118,7 +118,30 @@
         ];
 
         const cart = {};
-        alatOutdoor.forEach(a => { cart[a.id] = 0; });
+        defaultAlatOutdoor.forEach(a => { cart[a.id] = 0; });
+
+        let usingRemoteAlat = false;
+        let alatOutdoor = [...defaultAlatOutdoor];
+
+        async function loadAlatFromSupabase() {
+            try {
+                const { data, error } = await supabase.from('Alat').select('*').order('id', { ascending: true });
+                if (!error && data && data.length > 0) {
+                    usingRemoteAlat = true;
+                    alatOutdoor = data.map(item => ({
+                        id: item.id,
+                        kategori: item.kategori,
+                        nama: item.nama,
+                        harga: item.harga,
+                        stok: item.stok,
+                        img: item.img,
+                        desc: item.deskripsi || ''
+                    }));
+                    alatOutdoor.forEach(a => { if (cart[a.id] === undefined) cart[a.id] = 0; });
+                    renderKatalog();
+                }
+            } catch (_) {}
+        }
 
         let activeCategory = 'Semua';
         let searchQuery = '';
@@ -373,6 +396,15 @@
                 }]);
                 if (error) throw error;
 
+                if (usingRemoteAlat) {
+                    for (const alat of alatOutdoor) {
+                        const qty = cart[alat.id] || 0;
+                        if (qty > 0) {
+                            await supabase.from('Alat').update({ stok: Math.max(0, alat.stok - qty) }).eq('id', alat.id);
+                        }
+                    }
+                }
+
                 const opsiTgl = { day: 'numeric', month: 'long', year: 'numeric' };
                 const tglAmbilObj = new Date(tgl + 'T00:00:00');
                 const tglKembaliObj = new Date(tgl + 'T00:00:00');
@@ -413,6 +445,7 @@
 
         cekSesiAkun();
         renderKatalog();
+        loadAlatFromSupabase();
         updateReturnDateInfo();
         updateOrderSummary();
     </script>
