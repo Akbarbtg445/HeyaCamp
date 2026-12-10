@@ -1,0 +1,390 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #FAF8F5;
+  color: #1E293B;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Layout Split-Screen 50:50 */
+.split-register {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* Panel Kiri: Foto Camping */
+.visual-pane {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background-color: #1E293B;
+  overflow: hidden;
+}
+
+.camp-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  display: block;
+}
+
+.back-link {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #1E293B;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.back-link:hover {
+  background-color: #FFFFFF;
+  transform: translateX(-2px);
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: 24px;
+  left: 28px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(8px);
+  color: #F8FAFC;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.caption-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #EA783A;
+}
+
+/* Panel Kanan: Form Registrasi */
+.form-pane {
+  background-color: #FAF8F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 28px;
+  animation: fadeUp 0.45s ease-out;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 460px;
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.camp-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  background-color: #FFFFFF;
+  border: 2px solid #F3E5D0;
+  border-radius: 50%;
+  padding: 9px;
+  margin: 0 auto 12px;
+  box-shadow: 0 6px 18px rgba(234, 120, 58, 0.14);
+}
+
+.camp-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.camp-tag {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #EA783A;
+  margin-bottom: 8px;
+}
+
+.card-header h1 {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.68rem;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #64748B;
+}
+
+/* Alert Box */
+.auth-alert {
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.auth-alert[hidden] {
+  display: none;
+}
+
+.auth-alert.error {
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #B91C1C;
+}
+
+.auth-alert.success {
+  background-color: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  color: #15803D;
+}
+
+/* Form Input */
+.camp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  width: 100%;
+  height: 43px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background-color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #1E293B;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #EA783A;
+  box-shadow: 0 0 0 3px rgba(234, 120, 58, 0.14);
+}
+
+/* Hilangkan warna biru bawaan autofill Chrome */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  -webkit-text-fill-color: #1E293B !important;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 54px;
+}
+
+.toggle-pw {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748B;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.toggle-pw:hover {
+  color: #1E293B;
+}
+
+/* Tombol Utama & Google */
+.btn-campfire {
+  margin-top: 4px;
+  width: 100%;
+  height: 45px;
+  border: none;
+  border-radius: 10px;
+  background-color: #EA783A;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-campfire:hover:not(:disabled) {
+  background-color: #D9682B;
+}
+
+.btn-campfire:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.btn-campfire:disabled,
+.btn-google:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: #94A3B8;
+  font-size: 0.8rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #E2E8F0;
+}
+
+.btn-google {
+  width: 100%;
+  height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background-color: #FFFFFF;
+  color: #1E293B;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-google:hover:not(:disabled) {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+.login-prompt {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #64748B;
+}
+
+.login-prompt a {
+  color: #EA783A;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-prompt a:hover {
+  text-decoration: underline;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsif Tablet & HP */
+@media (max-width: 900px) {
+  .split-register {
+    grid-template-columns: 1fr;
+  }
+
+  .visual-pane {
+    position: relative;
+    height: 230px;
+  }
+
+  .camp-photo {
+    object-position: center 35%;
+  }
+
+  .back-link {
+    top: 16px;
+    left: 16px;
+    font-size: 0.82rem;
+    padding: 7px 13px;
+  }
+
+  .photo-caption {
+    bottom: 14px;
+    left: 16px;
+    font-size: 0.74rem;
+    padding: 6px 12px;
+  }
+
+  .form-pane {
+    padding: 28px 20px 44px;
+  }
+}
+
+@media (max-width: 540px) {
+  .input-row-2 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
