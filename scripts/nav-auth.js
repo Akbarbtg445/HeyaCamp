@@ -14,7 +14,7 @@ function getCurrentFile() {
 }
 
 function renderNavbarShell({ rootPrefix, pagesPrefix }) {
-  const logoSrc = `${rootPrefix}images/heya%20logo.jpeg`;
+  const logoSrc = `${rootPrefix}images/heya-logo.jpg`;
   const navbarEl = document.querySelector('nav.navbar');
   if (navbarEl) {
     navbarEl.innerHTML = `
@@ -155,7 +155,7 @@ function renderFooter({ rootPrefix, pagesPrefix }) {
     <div class="heya-footer-inner">
       <div class="footer-brand">
         <div class="footer-logo-row">
-          <img src="${rootPrefix}images/heya%20logo.jpeg" alt="Logo HeyaCamp">
+          <img src="${rootPrefix}images/heya-logo.jpg" alt="Logo HeyaCamp">
           <div>
             <strong>Heya<span>Camp</span></strong>
             <small>Rental Alat Outdoor & Komunitas Camping</small>
@@ -220,7 +220,7 @@ function markActiveLinks() {
 
 async function initNavbarAuth() {
   const paths = getPathConfig();
-  const defaultAvatar = `${paths.rootPrefix}images/heya%20logo.jpeg`;
+  const defaultAvatar = `${paths.rootPrefix}images/heya-logo.jpg`;
 
   renderNavbarShell(paths);
   markActiveLinks();

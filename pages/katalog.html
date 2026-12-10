@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Katalog Alat — HeyaCamp</title>
     <meta name="description" content="Pilih dan sewa perlengkapan camping lengkap di HeyaCamp: tenda, carrier, sleeping bag, matras, kompor portable, kursi, hingga sepatu trail.">
-    <link rel="icon" type="image/jpeg" href="../images/heya%20logo.jpeg">
+    <link rel="icon" type="image/jpeg" href="../images/heya-logo.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../styles/katalog.css">
     <link rel="stylesheet" href="../styles/navbar.css">
@@ -180,7 +180,7 @@
             katalogList.innerHTML = filtered.map(alat => {
                 const namaAman = escapeHTML(alat.nama);
                 const descAman = escapeHTML(alat.desc);
-                const imgAman = escapeHTML(safeUrl(alat.img, '../images/heya%20logo.jpeg'));
+                const imgAman = escapeHTML(safeUrl(alat.img, '../images/heya-logo.jpg'));
                 const habis = alat.stok <= 0;
                 const currentQty = cart[alat.id] || 0;
 

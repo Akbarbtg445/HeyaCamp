@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Profil Saya — HeyaCamp</title>
   <meta name="description" content="Kelola nama lengkap, nomor WhatsApp, dan profil akun member HeyaCamp.">
-  <link rel="icon" type="image/jpeg" href="../images/heya%20logo.jpeg" />
+  <link rel="icon" type="image/jpeg" href="../images/heya-logo.jpg" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="../styles/katalog.css" />
   <link rel="stylesheet" href="../styles/navbar.css" />
@@ -110,7 +110,7 @@
   <main class="profil-wrap">
     <div class="profil-card">
       <div class="profil-hero">
-        <img id="profilAvatarImg" src="../images/heya%20logo.jpeg" alt="Foto Profil">
+        <img id="profilAvatarImg" src="../images/heya-logo.jpg" alt="Foto Profil">
         <div>
           <h2 id="profilDisplayName">Memuat Profil...</h2>
           <p id="profilDisplayEmail">-</p>
@@ -181,7 +181,7 @@
       const nama = meta.nama_lengkap || meta.full_name || '';
       const wa = meta.no_whatsapp || '';
       const role = meta.role_label || 'Member Basecamp';
-      const avatar = safeUrl(meta.avatar_url || meta.picture, '../images/heya%20logo.jpeg');
+      const avatar = safeUrl(meta.avatar_url || meta.picture, '../images/heya-logo.jpg');
 
       document.getElementById('profilDisplayName').textContent = nama || user.email.split('@')[0];
       document.getElementById('profilDisplayEmail').textContent = user.email;
