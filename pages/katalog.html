@@ -66,6 +66,14 @@
 
             <textarea id="alamatPenyewa" placeholder="Alamat Lengkap (contoh: Jl. Raya Bandar No. 12, RT 02/01, Batang)" style="width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; height: 80px; box-sizing: border-box; font-family: inherit;"></textarea>
 
+            <div style="margin: 8px 0 12px;">
+                <label for="metodeBayar" style="display:block; font-size:0.84rem; font-weight:700; color:#475569; margin-bottom:6px;">Metode Pembayaran</label>
+                <select id="metodeBayar" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; background:#fff; font-family:inherit;">
+                    <option value="Bayar di Basecamp (Cash / COD)">Bayar di Basecamp (Cash saat ambil alat)</option>
+                    <option value="Transfer Bank / QRIS">Transfer Bank / QRIS (Konfirmasi via WhatsApp)</option>
+                </select>
+            </div>
+
             <div class="order-summary-box" id="orderSummaryBox">
                 <h4><i class="fa-solid fa-receipt"></i> Ringkasan Alat Dipilih</h4>
                 <div id="orderSummaryContent" style="font-size: 0.88rem; color: #64748b;">
@@ -370,6 +378,7 @@
                 const tglKembaliObj = new Date(tgl + 'T00:00:00');
                 tglKembaliObj.setDate(tglKembaliObj.getDate() + durasi);
 
+                const metodeBayar = document.getElementById('metodeBayar').value;
                 let teksWA = `*NOTIFIKASI BOOKING HEYACAMP* ⛺\n`;
                 teksWA += `=========================\n\n`;
                 teksWA += `*Data Penyewa:*\n`;
@@ -377,7 +386,8 @@
                 teksWA += `• No. HP: ${hp}\n`;
                 teksWA += `• Tgl Ambil: ${tglAmbilObj.toLocaleDateString('id-ID', opsiTgl)}\n`;
                 teksWA += `• Durasi: ${durasi} Hari (Kembali ${tglKembaliObj.toLocaleDateString('id-ID', opsiTgl)})\n`;
-                teksWA += `• Alamat: ${alamat || '-'}\n\n`;
+                teksWA += `• Alamat: ${alamat || '-'}\n`;
+                teksWA += `• Pembayaran: ${metodeBayar}\n\n`;
                 teksWA += `*Daftar Alat Yang Disewa:*\n`;
 
                 itemTerpilih.forEach((item, index) => {

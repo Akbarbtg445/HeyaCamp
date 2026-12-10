@@ -280,13 +280,48 @@
             <ul class="order-items">${itemsHtml}</ul>
             <div class="order-footer">
               <span class="order-total">Total: Rp ${Number(order.total_harga || 0).toLocaleString('id-ID')}</span>
-              <a href="https://wa.me/6285641039650?text=${pesanWA}" target="_blank" class="btn-wa-ulang">
-                <i class="fa-brands fa-whatsapp"></i> Konfirmasi Admin
-              </a>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-print-invoice" data-order-id="${escapeHTML(order.id)}" style="background:#172e34; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-size:0.85rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                  <i class="fa-solid fa-print"></i> Cetak Struk
+                </button>
+                <a href="https://wa.me/6285641039650?text=${pesanWA}" target="_blank" rel="noopener noreferrer" class="btn-wa-ulang">
+                  <i class="fa-brands fa-whatsapp"></i> Konfirmasi Admin
+                </a>
+              </div>
             </div>
           </div>
         `;
       }).join('');
+
+      container.addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-print-invoice');
+        if (!btn) return;
+        const id = btn.getAttribute('data-order-id');
+        const order = pesananList.find(o => String(o.id) === String(id));
+        if (!order) return;
+        const items = Array.isArray(order.item_disewa) ? order.item_disewa : [];
+        const w = window.open('', '_blank', 'width=420,height=600');
+        w.document.write(`
+          <html><head><title>Struk HeyaCamp #${escapeHTML(order.id)}</title>
+          <style>body{font-family:monospace;padding:20px;color:#111}h2{margin:0 0 6px}hr{border:none;border-top:1px dashed #999;margin:12px 0}.row{display:flex;justify-content:space-between;margin:4px 0}</style>
+          </head><body>
+          <h2>HEYACAMP RENT</h2>
+          <div>Gg. Cempaka, Bandar, Batang</div>
+          <div>WA: 0856-4103-9650</div>
+          <hr>
+          <div><strong>Penyewa:</strong> ${escapeHTML(order.nama_penyewa)}</div>
+          <div><strong>Tgl Sewa:</strong> ${escapeHTML(order.tanggal_sewa || '-')}</div>
+          <div><strong>Status:</strong> ${escapeHTML(order.status || 'Tercatat di Sistem')}</div>
+          <hr>
+          ${items.map(i => `<div class="row"><span>${escapeHTML(i.nama)} x${escapeHTML(i.jumlah)}</span><span>Rp ${Number(i.subtotal || 0).toLocaleString('id-ID')}</span></div>`).join('')}
+          <hr>
+          <div class="row"><strong>TOTAL</strong><strong>Rp ${Number(order.total_harga || 0).toLocaleString('id-ID')}</strong></div>
+          <p style="margin-top:20px;text-align:center;">Terima kasih telah menyewa di HeyaCamp!</p>
+          <script>window.print();<\/script>
+          </body></html>
+        `);
+        w.document.close();
+      });
     }
 
     muatRiwayat();

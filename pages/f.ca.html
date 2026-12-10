@@ -91,7 +91,14 @@
                         <input type="url" id="photo2" class="form-control" placeholder="2. Link Foto Tambahan (Opsional)">
                         <input type="url" id="photo3" class="form-control" placeholder="3. Link Foto Tambahan (Opsional)">
                     </div>
-                    <span style="color: #ef4444; font-size: 13px; margin-top: 8px; display: block;">* Minimal isi 1 link foto untuk cover. Gunakan link dari Google Drive, ImgBB, atau Pinterest.</span>
+                    <span style="color: #ef4444; font-size: 13px; margin-top: 8px; display: block;">* Minimal isi 1 link foto untuk cover. Gunakan link dari Google Drive, ImgBB, Pinterest, atau upload langsung di bawah.</span>
+                    <div style="margin-top:8px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <label for="uploadCaPhoto1" style="background:#172e34; color:#fff; padding:8px 14px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Upload Foto Cover dari Perangkat
+                        </label>
+                        <input type="file" id="uploadCaPhoto1" accept="image/*" style="display:none;">
+                        <span id="uploadCaStatus1" style="font-size:12px; color:#64748b;"></span>
+                    </div>
                 </div>
 
                 <!-- Nama Area -->
@@ -176,6 +183,26 @@
             return url; 
         }
         // ==========================================
+
+        document.getElementById('uploadCaPhoto1')?.addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const statusEl = document.getElementById('uploadCaStatus1');
+            statusEl.textContent = 'Mengunggah foto...';
+            try {
+                const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+                const filePath = `camp-area/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+                const { error } = await _supabase.storage.from('heya-images').upload(filePath, file, { upsert: true });
+                if (error) throw error;
+                const { data } = _supabase.storage.from('heya-images').getPublicUrl(filePath);
+                document.getElementById('photo1').value = data.publicUrl;
+                statusEl.textContent = 'Foto berhasil diunggah!';
+                statusEl.style.color = '#166534';
+            } catch (err) {
+                statusEl.textContent = 'Gagal upload ke Storage (jalankan supabase-setup.sql dulu): ' + err.message;
+                statusEl.style.color = '#dc2626';
+            }
+        });
 
         // 2. Fungsi Kirim Data
         document.getElementById('formAddCamp').addEventListener('submit', async function(e) {
