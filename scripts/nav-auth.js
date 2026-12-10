@@ -264,6 +264,22 @@ async function initNavbarAuth() {
       }
     } catch (_) {}
 
+    const exp = jumlahPesanan * 5;
+    let levelName = meta.role_label || 'Camper Pemula';
+    let nextTarget = 5;
+    if (exp >= 30) {
+      levelName = meta.role_label || 'Master Basecamp';
+      nextTarget = 50;
+    } else if (exp >= 15) {
+      levelName = meta.role_label || 'Pendaki Nusantara';
+      nextTarget = 30;
+    } else if (exp >= 5) {
+      levelName = meta.role_label || 'Penjelajah Alam';
+      nextTarget = 15;
+    }
+    const expRemaining = Math.max(0, nextTarget - exp);
+    const expPercent = Math.min(100, Math.round((exp / nextTarget) * 100));
+
     profileContainer.innerHTML = `
       <button type="button" class="profile-trigger" id="profileDropdownBtn" aria-expanded="false">
         <div class="avatar-box">
@@ -272,20 +288,36 @@ async function initNavbarAuth() {
         </div>
         <div class="profile-meta">
           <span class="profile-name">${escapeHTML(namaLengkap)}</span>
-          <span class="profile-role">${escapeHTML(roleLabel)}</span>
+          <span class="profile-role">${escapeHTML(levelName)}</span>
         </div>
         <i class="fa-solid fa-chevron-down profile-chevron"></i>
       </button>
 
       <div class="profile-dropdown" id="profileDropdownMenu">
+        <div class="profile-dd-header">
+          <div class="profile-dd-name">${escapeHTML(namaLengkap)}</div>
+          <div class="profile-dd-email">${escapeHTML(user.email || '')}</div>
+          <div class="profile-exp-row">
+            <span class="level-pill"><i class="fa-regular fa-star"></i> ${escapeHTML(levelName)}</span>
+            <span class="exp-text">${exp} EXP</span>
+          </div>
+          <div class="exp-bar-track">
+            <div class="exp-bar-fill" style="width: ${expPercent}%;"></div>
+          </div>
+          <div class="exp-next-note">${expRemaining > 0 ? `${expRemaining} EXP lagi untuk naik level` : 'Level maksimal tercapai!'}</div>
+        </div>
+
+        <a href="${paths.pagesPrefix}dashboard.html">
+          <i class="fa-regular fa-user"></i> Dashboard
+        </a>
         <a href="${paths.pagesPrefix}profil.html">
-          <i class="fa-regular fa-id-card"></i> Profil Saya
+          <i class="fa-solid fa-gear"></i> Pengaturan
         </a>
-        <a href="${paths.pagesPrefix}riwayat.html">
-          <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Sewa (${jumlahPesanan})
+        <a href="${paths.pagesPrefix}gear-list.html">
+          <i class="fa-solid fa-suitcase-rolling"></i> Gear List
         </a>
-        <a href="${paths.pagesPrefix}boking.html">
-          <i class="fa-solid fa-mountain"></i> Alat Sedang Disewa
+        <a href="${paths.pagesPrefix}tentang.html">
+          <i class="fa-solid fa-circle-info"></i> Tentang
         </a>
         <div class="divider-line"></div>
         <button type="button" class="logout-action" id="nav-logout-btn">

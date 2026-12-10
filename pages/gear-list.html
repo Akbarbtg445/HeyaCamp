@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gear List — HeyaCamp</title>
+  <meta name="description" content="Checklist perlengkapan camping dan pendakian pribadi agar tidak ada barang penting yang tertinggal." />
+  <link rel="icon" type="image/jpeg" href="../images/heya-logo.jpg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../styles/katalog.css" />
+  <link rel="stylesheet" href="../styles/navbar.css" />
+  <style>
+    .gear-wrap { max-width: 860px; margin: 22px auto 60px; }
+    .gear-header {
+      background: linear-gradient(135deg, #172e34 0%, #27473e 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .gear-header h2 { margin: 0 0 6px; color: #ffffff; }
+    .gear-header p { margin: 0 0 14px; color: #cbd5e1; font-size: 0.9rem; }
+    .gear-progress-track { height: 10px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
+    .gear-progress-fill { height: 100%; background: #ed8805; border-radius: 999px; transition: width 0.25s; }
+    .gear-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 22px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    .gear-add-row { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .gear-add-row input, .gear-add-row select {
+      padding: 11px 14px; border: 1.5px solid #e2e8f0; border-radius: 10px; font-family: inherit; font-size: 0.92rem;
+    }
+    .gear-add-row input { flex: 1; min-width: 180px; }
+    .gear-add-row button {
+      background: #ed8805; color: #ffffff; border: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; cursor: pointer;
+    }
+    .gear-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 10px; border-bottom: 1px solid #f1f5f9; gap: 10px;
+    }
+    .gear-item label { display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; font-weight: 600; color: #1e293b; }
+    .gear-item.done label { text-decoration: line-through; color: #94a3b8; }
+    .gear-cat-badge { font-size: 0.72rem; font-weight: 700; background: #fff7ed; color: #ed8805; padding: 3px 9px; border-radius: 999px; }
+    .gear-del-btn { background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 0.95rem; }
+    .gear-del-btn:hover { color: #ef4444; }
+    .gear-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; flex-wrap: wrap; gap: 10px; }
+  </style>
+</head>
+<body>
+  <nav class="navbar"></nav>
+  <div class="mobile-nav"></div>
+
+  <main class="gear-wrap">
+    <div class="gear-header">
+      <h2><i class="fa-solid fa-suitcase-rolling"></i> Checklist Gear List</h2>
+      <p>Tandai perlengkapan yang sudah masuk tas agar tidak ada yang tertinggal sebelum berangkat.</p>
+      <div class="gear-progress-track"><div class="gear-progress-fill" id="gearProgressBar" style="width:0%;"></div></div>
+      <small id="gearProgressText" style="color:#cbd5e1;">0 dari 0 item siap</small>
+    </div>
+
+    <div class="gear-card">
+      <form class="gear-add-row" id="gearAddForm">
+        <input type="text" id="gearNameInput" placeholder="Tambah perlengkapan (contoh: Jas Hujan)..." required />
+        <select id="gearCatInput">
+          <option value="Tenda & Tidur">Tenda &amp; Tidur</option>
+          <option value="Masak & Logistik">Masak &amp; Logistik</option>
+          <option value="Pribadi & Keamanan">Pribadi &amp; Keamanan</option>
+        </select>
+        <button type="submit"><i class="fa-solid fa-plus"></i> Tambah</button>
+      </form>
+
+      <div id="gearListContainer"></div>
+
+      <div class="gear-actions">
+        <button type="button" id="btnResetGear" style="background:#f1f5f9; color:#475569; border:none; padding:9px 14px; border-radius:8px; font-weight:700; cursor:pointer;">
+          Reset Checklist
+        </button>
+        <a href="katalog.html" style="background:#172e34; color:#ffffff; text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:700; font-size:0.88rem;">
+          Belum punya alatnya? Sewa di Katalog →
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { escapeHTML } from '../scripts/auth.js';
+
+    const STORAGE_KEY = 'heya_gear_list';
+    const defaultItems = [
+      { id: 1, name: 'Tenda & Pasak', category: 'Tenda & Tidur', checked: false },
+      { id: 2, name: 'Sleeping Bag & Matras', category: 'Tenda & Tidur', checked: false },
+      { id: 3, name: 'Carrier + Raincover', category: 'Pribadi & Keamanan', checked: false },
+      { id: 4, name: 'Kompor Portable, Gas & Nesting', category: 'Masak & Logistik', checked: false },
+      { id: 5, name: 'Headlamp & Powerbank', category: 'Pribadi & Keamanan', checked: false },
+      { id: 6, name: 'Jaket Gunung & Pakaian Ganti', category: 'Pribadi & Keamanan', checked: false },
+      { id: 7, name: 'P3K & Obat Pribadi', category: 'Pribadi & Keamanan', checked: false }
+    ];
+
+    function loadGear() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (_) {}
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultItems));
+      return [...defaultItems];
+    }
+
+    let gearItems = loadGear();
+
+    function saveAndRender() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(gearItems));
+      const container = document.getElementById('gearListContainer');
+      const total = gearItems.length;
+      const done = gearItems.filter(g => g.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('gearProgressBar').style.width = `${pct}%`;
+      document.getElementById('gearProgressText').textContent = `${done} dari ${total} item siap (${pct}%)`;
+
+      container.innerHTML = gearItems.map(item => `
+        <div class="gear-item ${item.checked ? 'done' : ''}">
+          <label>
+            <input type="checkbox" data-toggle-id="${item.id}" ${item.checked ? 'checked' : ''} />
+            <span>${escapeHTML(item.name)}</span>
+          </label>
+          <span class="gear-cat-badge">${escapeHTML(item.category)}</span>
+          <button type="button" class="gear-del-btn" data-del-id="${item.id}" title="Hapus">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('gearAddForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('gearNameInput').value.trim();
+      const category = document.getElementById('gearCatInput').value;
+      if (!name) return;
+      gearItems.push({ id: Date.now(), name, category, checked: false });
+      document.getElementById('gearNameInput').value = '';
+      saveAndRender();
+    });
+
+    document.getElementById('gearListContainer').addEventListener('click', (e) => {
+      const toggle = e.target.closest('[data-toggle-id]');
+      if (toggle) {
+        const id = Number(toggle.getAttribute('data-toggle-id'));
+        gearItems = gearItems.map(g => g.id === id ? { ...g, checked: !g.checked } : g);
+        saveAndRender();
+        return;
+      }
+      const del = e.target.closest('[data-del-id]');
+      if (del) {
+        const id = Number(del.getAttribute('data-del-id'));
+        gearItems = gearItems.filter(g => g.id !== id);
+        saveAndRender();
+      }
+    });
+
+    document.getElementById('btnResetGear').addEventListener('click', () => {
+      gearItems = defaultItems.map(i => ({ ...i, checked: false }));
+      saveAndRender();
+    });
+
+    saveAndRender();
+  </script>
+  <script type="module" src="../scripts/nav-auth.js"></script>
+</body>
+</html>
