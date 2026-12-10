@@ -8,29 +8,44 @@
     <link rel="stylesheet" href="../styles/ak.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script type="module" src="../scripts/auth-guard.js"></script>
+    <link rel="stylesheet" href="../styles/navbar.css">
 </head>
 <body>
 
-     <nav class="navbar">
-        <div class="nav-logo">
-            <img src="https://i.pinimg.com/736x/63/f7/b9/63f7b9e05066366fc3a65f4c3ae9eebd.jpg" alt="Logo">
+    <nav class="navbar">
+        <div class="nav-pill">
+            <a href="../index.html" class="nav-logo" title="HeyaCamp">
+                <img src="https://i.pinimg.com/736x/63/f7/b9/63f7b9e05066366fc3a65f4c3ae9eebd.jpg" alt="Logo HeyaCamp">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="../index.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
+
+                <li class="nav-dropdown">
+                    <a href="katalog.html">
+                        <i class="fa-solid fa-campground"></i> Sewa Alat <i class="fa-solid fa-chevron-down caret"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="katalog.html"><i class="fa-solid fa-tent"></i> Katalog Alat</a></li>
+                        <li><a href="boking.html"><i class="fa-solid fa-mountain"></i> Alat Sedang Disewa</a></li>
+                        <li><a href="cara sewa.html"><i class="fa-solid fa-book-open"></i> Cara Sewa</a></li>
+                        <li><a href="lokasi.html"><i class="fa-solid fa-map-location-dot"></i> Lokasi Basecamp</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="komunitas.html"><i class="fa-regular fa-user"></i> Komunitas</a></li>
+                <li>
+                    <a href="ca.html">
+                        <i class="fa-solid fa-tent"></i>
+                        <span class="text-stack"><span>Camp</span><span>Area</span></span>
+                    </a>
+                </li>
+                <li><a href="ak.html"><i class="fa-regular fa-calendar"></i> Acara</a></li>
+                <li><a href="nonton.html"><i class="fa-regular fa-circle-play"></i> Nonton</a></li>
+            </ul>
+
+            <div class="nav-profile-wrapper" id="navProfileContainer"></div>
         </div>
-        <ul class="nav-links">
-            <li><a href="../index.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
-            <li><a href="katalog.html"><i class="fa-solid fa-campground"></i> Sewa Alat</a></li>
-            <li><a href="boking.html"><i class="fa-solid fa-mountain"></i> Alat Yang Sedang Disewa</a></li>
-            <li><a href="lokasi.html"><i class="fa-solid fa-map-location-dot"></i> Lokasi</a></li>
-            <li><a href="cara sewa.html"><i class="fa-solid fa-book-open"></i> Cara Sewa</a></li>
-            <li><a href="komunitas.html"><i class="fa-regular fa-user"></i> Komunitas</a></li>
-            <li>
-                <a href="ca.html">
-                    <i class="fa-solid fa-tent"></i> 
-                    <span class="text-stack"><span>Camp</span><span>Area</span></span>
-                </a>
-            </li>
-            <li><a href="ak.html"><i class="fa-regular fa-calendar"></i> Acara</a></li>
-            <li><a href="nonton.html"><i class="fa-regular fa-circle-play"></i> Nonton</a></li>
-        </ul>
     </nav>
     
     <div class="mobile-nav">
@@ -46,8 +61,8 @@
             <i class="fa-regular fa-user"></i>
             <span>Komunitas</span>
         </a>
-        <a href="ak.html" class="mobile-nav-item active">
-            <i class="fa-solid fa-compass"></i>
+        <a href="aktivitas.html" class="mobile-nav-item">
+            <i class="fa-solid fa-wave-square"></i>
             <span>Aktivitas</span>
         </a>
         <a href="ca.html" class="mobile-nav-item">
@@ -387,5 +402,6 @@
 
         window.onload = ambilSistemEvent;
     </script>
+    <script type="module" src="../scripts/nav-auth.js"></script>
 </body>
 </html>
