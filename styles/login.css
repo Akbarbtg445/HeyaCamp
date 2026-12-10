@@ -1,19 +1,3 @@
-:root {
-  --sky-top: #0c1921;
-  --sky-mid: #172e34;
-  --sky-horizon: #27473e;
-  --tent-cream: #faf6ee;
-  --tent-border: #e5dcc8;
-  --forest-ink: #1b2a24;
-  --forest-muted: #566860;
-  --campfire-amber: #f59e0b;
-  --campfire-orange: #e06d3b;
-  --campfire-hover: #c95828;
-  --input-bg: #fffdf9;
-  --radius-card: 22px;
-  --radius-input: 12px;
-}
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -21,115 +5,92 @@
 }
 
 body {
-  min-height: 100vh;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  color: var(--forest-ink);
-  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-horizon) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 16px;
+  background-color: #FAF8F5;
+  color: #1E293B;
+  min-height: 100vh;
   overflow-x: hidden;
+}
+
+/* Layout Split-Screen 50:50 */
+.split-login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* Panel Kiri: Foto Camping */
+.visual-pane {
   position: relative;
+  background-color: #1E293B;
+  overflow: hidden;
 }
 
-/* Latar Langit Malam & Bintang */
-.sky-backdrop {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.stars {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 15% 18%, #fef9c3 80%, transparent),
-    radial-gradient(2px 2px at 32% 10%, #ffffff 80%, transparent),
-    radial-gradient(1.5px 1.5px at 68% 14%, #fde68a 80%, transparent),
-    radial-gradient(2px 2px at 84% 22%, #ffffff 80%, transparent),
-    radial-gradient(1.2px 1.2px at 50% 28%, #fef3c7 80%, transparent),
-    radial-gradient(1.5px 1.5px at 22% 35%, #ffffff 80%, transparent),
-    radial-gradient(1.5px 1.5px at 78% 38%, #fde68a 80%, transparent);
-  animation: twinkle 4s ease-in-out infinite alternate;
-}
-
-.moon {
-  position: absolute;
-  top: 48px;
-  right: 12%;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  box-shadow: -10px 8px 0 0 #fef3c7;
-  opacity: 0.85;
-}
-
-.landscape-svg {
-  position: absolute;
-  bottom: 0;
-  left: 0;
+.camp-photo {
   width: 100%;
-  height: 36vh;
-  min-height: 200px;
-}
-
-/* Kontainer Utama */
-.login-wrapper {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 420px;
-  animation: fadeUp 0.55s ease-out;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  display: block;
 }
 
 .back-link {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  z-index: 10;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: #e2ece8;
+  gap: 8px;
   text-decoration: none;
-  font-size: 0.875rem;
-  font-weight: 500;
-  margin-bottom: 14px;
-  transition: color 0.2s, transform 0.2s;
+  color: #1E293B;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .back-link:hover {
-  color: #fde68a;
-  transform: translateX(-3px);
+  background-color: #FFFFFF;
+  transform: translateX(-2px);
 }
 
-/* Kartu Kain Tenda Yuru Camp */
-.camp-card {
-  background: var(--tent-cream);
-  border: 1.5px solid var(--tent-border);
-  border-radius: var(--radius-card);
-  padding: 32px 28px;
-  box-shadow:
-    0 20px 45px rgba(7, 15, 18, 0.45),
-    0 0 35px rgba(245, 158, 11, 0.14);
+/* Panel Kanan: Form Login */
+.form-pane {
+  background-color: #FAF8F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px;
+  animation: fadeUp 0.45s ease-out;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 390px;
 }
 
 .card-header {
   text-align: center;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .camp-emblem {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 78px;
-  height: 78px;
-  background: #ffffff;
-  border: 2px solid #f5deb3;
+  width: 74px;
+  height: 74px;
+  background-color: #FFFFFF;
+  border: 2px solid #F3E5D0;
   border-radius: 50%;
-  padding: 10px;
-  margin: 0 auto 14px;
-  box-shadow: 0 8px 20px rgba(224, 109, 59, 0.16);
-  box-sizing: border-box;
+  padding: 9px;
+  margin: 0 auto 12px;
+  box-shadow: 0 6px 18px rgba(234, 120, 58, 0.14);
 }
 
 .camp-emblem img {
@@ -139,136 +100,87 @@ body {
   display: block;
 }
 
-.flame-outer {
-  transform-origin: 51px 44px;
-  animation: flicker 1.6s ease-in-out infinite alternate;
-}
-
 .camp-tag {
-  display: inline-block;
-  font-family: 'Quicksand', sans-serif;
+  display: block;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--campfire-orange);
-  background: rgba(224, 109, 59, 0.12);
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 8px;
+  letter-spacing: 0.12em;
+  color: #EA783A;
+  margin-bottom: 10px;
 }
 
 .card-header h1 {
   font-family: 'Quicksand', sans-serif;
-  font-size: 1.55rem;
+  font-size: 1.7rem;
   font-weight: 700;
-  color: var(--forest-ink);
+  color: #1E293B;
   margin-bottom: 6px;
 }
 
 .subtitle {
-  font-size: 0.875rem;
-  color: var(--forest-muted);
-  line-height: 1.45;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #64748B;
 }
 
 /* Alert Box */
 .auth-alert {
   padding: 11px 14px;
-  border-radius: 11px;
+  border-radius: 10px;
   font-size: 0.84rem;
   line-height: 1.4;
   margin-bottom: 16px;
 }
 
+.auth-alert[hidden] {
+  display: none;
+}
+
 .auth-alert.error {
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #B91C1C;
 }
 
 .auth-alert.success {
-  background: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+  background-color: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  color: #15803D;
 }
 
-/* Form */
+/* Form Input */
 .camp-form {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.input-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.input-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 6px;
 }
 
 .label-row {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
+  margin-bottom: 6px;
 }
 
-label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--forest-ink);
-}
-
-input {
-  width: 100%;
-  padding: 12px 14px;
-  font-family: inherit;
-  font-size: 0.92rem;
-  color: var(--forest-ink);
-  background: var(--input-bg);
-  border: 1.5px solid #dcd2be;
-  border-radius: var(--radius-input);
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-input:focus {
-  border-color: var(--campfire-orange);
-  box-shadow: 0 0 0 3.5px rgba(224, 109, 59, 0.16);
-}
-
-.password-field {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.password-field input {
-  padding-right: 64px;
-}
-
-.toggle-pw {
-  position: absolute;
-  right: 12px;
-  background: none;
-  border: none;
-  font-family: 'Quicksand', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--forest-muted);
-  cursor: pointer;
-  padding: 4px 6px;
-}
-
-.toggle-pw:hover {
-  color: var(--campfire-orange);
+.label-row label {
+  margin-bottom: 0;
 }
 
 .text-link {
   background: none;
   border: none;
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  color: var(--campfire-orange);
+  color: #EA783A;
   cursor: pointer;
 }
 
@@ -276,85 +188,140 @@ input:focus {
   text-decoration: underline;
 }
 
-/* Tombol Utama Api Unggun */
+.input-group input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background-color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: #1E293B;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #EA783A;
+  box-shadow: 0 0 0 3px rgba(234, 120, 58, 0.14);
+}
+
+/* Hilangkan warna biru bawaan autofill Chrome */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  -webkit-text-fill-color: #1E293B !important;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 60px;
+}
+
+.toggle-pw {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748B;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.toggle-pw:hover {
+  color: #1E293B;
+}
+
+/* Tombol Utama & Google */
 .btn-campfire {
   margin-top: 4px;
   width: 100%;
-  padding: 13px 18px;
+  height: 46px;
   border: none;
-  border-radius: var(--radius-input);
-  background: linear-gradient(135deg, var(--campfire-amber) 0%, var(--campfire-orange) 100%);
-  color: #ffffff;
-  font-family: 'Quicksand', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
+  border-radius: 10px;
+  background-color: #EA783A;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(224, 109, 59, 0.32);
-  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .btn-campfire:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(224, 109, 59, 0.42);
-  filter: brightness(1.03);
+  background-color: #D9682B;
 }
 
-.btn-campfire:disabled {
-  opacity: 0.7;
+.btn-campfire:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.btn-campfire:disabled,
+.btn-google:disabled {
+  opacity: 0.65;
   cursor: not-allowed;
 }
 
-/* Divider & Google Button */
 .divider {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 18px 0;
-  color: var(--forest-muted);
-  font-size: 0.78rem;
+  margin: 20px 0;
+  color: #94A3B8;
+  font-size: 0.8rem;
 }
 
 .divider::before,
 .divider::after {
-  content: '';
+  content: "";
   flex: 1;
   height: 1px;
-  background: #e2d9c5;
+  background-color: #E2E8F0;
 }
 
 .btn-google {
   width: 100%;
-  padding: 11px 16px;
+  height: 46px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: #ffffff;
-  border: 1.5px solid #dcd2be;
-  border-radius: var(--radius-input);
-  color: var(--forest-ink);
-  font-family: 'Quicksand', sans-serif;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background-color: #FFFFFF;
+  color: #1E293B;
+  font-family: inherit;
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-google:hover {
-  background: #f9f5ec;
-  border-color: #c8bca4;
+.btn-google:hover:not(:disabled) {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
 }
 
 .register-prompt {
-  margin-top: 20px;
+  margin-top: 22px;
   text-align: center;
-  font-size: 0.85rem;
-  color: var(--forest-muted);
+  font-size: 0.88rem;
+  color: #64748B;
 }
 
 .register-prompt a {
-  color: var(--campfire-orange);
-  font-weight: 700;
+  color: #EA783A;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -362,20 +329,10 @@ input:focus {
   text-decoration: underline;
 }
 
-@keyframes twinkle {
-  from { opacity: 0.55; }
-  to { opacity: 1; }
-}
-
-@keyframes flicker {
-  from { transform: scale(1) rotate(-1deg); }
-  to { transform: scale(1.06) rotate(1.5deg); }
-}
-
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -383,14 +340,28 @@ input:focus {
   }
 }
 
-@media (max-width: 480px) {
-  .camp-card {
-    padding: 26px 20px;
+/* Responsif Tablet & HP */
+@media (max-width: 900px) {
+  .split-login {
+    grid-template-columns: 1fr;
   }
-  .moon {
-    width: 34px;
-    height: 34px;
-    right: 8%;
-    top: 28px;
+
+  .visual-pane {
+    height: 240px;
+  }
+
+  .camp-photo {
+    object-position: center 35%;
+  }
+
+  .back-link {
+    top: 16px;
+    left: 16px;
+    font-size: 0.82rem;
+    padding: 7px 13px;
+  }
+
+  .form-pane {
+    padding: 32px 20px 44px;
   }
 }
