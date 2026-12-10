@@ -8,6 +8,7 @@
     <link rel="icon" type="image/jpeg" href="../images/heya-logo.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../styles/f.postingan.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="../styles/navbar.css">
 </head>
 <body>
@@ -106,8 +107,34 @@
         </div>
     </div>
 
-    <script type="module">
-        import { supabase, escapeHTML, safeUrl, convertGoogleDriveUrl } from '../scripts/auth.js';
+    <script>
+        const _supabase = window.supabase.createClient(
+            'https://thksrgevzinamnbhdrqz.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRoa3NyZ2V2emluYW1uYmhkcnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2NDg5MjYsImV4cCI6MjA5NDIyNDkyNn0.VnAlU6B-ZXMta1cbB9scN2eBQbCkabg_98mJCw5j9ek'
+        );
+
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str).replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        function safeUrl(url, fallback = '') {
+            if (!url) return fallback;
+            const t = String(url).trim();
+            return /^(https?:\/\/|\/|\.\.?\/|images\/|data:image\/(png|jpe?g|gif|webp);base64,)/i.test(t) ? t : fallback;
+        }
+
+        function convertGoogleDriveUrl(url) {
+            if (!url) return '';
+            const t = String(url).trim();
+            if (t.includes('drive.google.com')) {
+                const m = t.match(/\/d\/([a-zA-Z0-9_-]+)/) || t.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+                if (m && m[1]) return `https://lh3.googleusercontent.com/d/${m[1]}`;
+            }
+            return t;
+        }
 
         const urlParams = new URLSearchParams(window.location.search);
         const rawId = urlParams.get('id');
@@ -143,23 +170,25 @@
         }
 
         async function initUserContext() {
-            const { data: { user } } = await supabase.auth.getUser();
-            if (user) {
-                likeStorageKey = `heya_liked_posts_${user.id}`;
-                const meta = user.user_metadata || {};
-                const nama = (meta.nama_lengkap || meta.full_name || user.email.split('@')[0]).trim();
-                const commentUserEl = document.getElementById('commentUser');
-                if (commentUserEl && !commentUserEl.value) {
-                    commentUserEl.value = nama;
+            try {
+                const { data: { user } } = await _supabase.auth.getUser();
+                if (user) {
+                    likeStorageKey = `heya_liked_posts_${user.id}`;
+                    const meta = user.user_metadata || {};
+                    const nama = (meta.nama_lengkap || meta.full_name || user.email.split('@')[0]).trim();
+                    const commentUserEl = document.getElementById('commentUser');
+                    if (commentUserEl && !commentUserEl.value) {
+                        commentUserEl.value = nama;
+                    }
                 }
-            }
+            } catch (_) {}
         }
 
         async function loadFullPost() {
             if (!postId) return;
 
             try {
-                const { data: post, error } = await supabase
+                const { data: post, error } = await _supabase
                     .from('Aktivitas')
                     .select('*')
                     .eq('id', postId)
@@ -210,7 +239,7 @@
             syncLikeUI();
 
             try {
-                const { error } = await supabase
+                const { error } = await _supabase
                     .from('Aktivitas')
                     .update({ likes_count: currentLikes })
                     .eq('id', postId);
@@ -223,7 +252,7 @@
         async function loadComments(currentPostId) {
             const container = document.getElementById('commentsList');
             try {
-                const { data: comments, error } = await supabase
+                const { data: comments, error } = await _supabase
                     .from('Komentar')
                     .select('*')
                     .eq('post_id', currentPostId)
@@ -256,14 +285,17 @@
                 } else {
                     container.innerHTML = '<p style="color: #94a3b8; text-align: center; font-size: 14px;">Belum ada komentar.</p>';
                 }
-            } catch (err) { console.error(err); }
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = `<p style="color: #ef4444; text-align: center; font-size: 14px;">Gagal memuat komentar: ${escapeHTML(err.message)}</p>`;
+            }
         }
 
         async function loadGallery(currentPostId) {
             const section = document.getElementById('gallerySection');
             const grid = document.getElementById('galleryGrid');
             try {
-                const { data: photos, error } = await supabase
+                const { data: photos, error } = await _supabase
                     .from('Galeri')
                     .select('*')
                     .eq('post_id', currentPostId);
@@ -290,7 +322,7 @@
         async function loadOtherActivities(commName, currentPostId) {
             const container = document.getElementById('otherActivities');
             try {
-                const { data: others, error } = await supabase
+                const { data: others, error } = await _supabase
                     .from('Aktivitas')
                     .select('*')
                     .eq('community_name', commName)
@@ -319,7 +351,7 @@
             if (!usernameInput || !contentInput) return;
 
             try {
-                const { error } = await supabase
+                const { error } = await _supabase
                     .from('Komentar')
                     .insert([{ post_id: postId, username: usernameInput, content: contentInput }]);
 
@@ -347,7 +379,7 @@
             }
 
             try {
-                const { error } = await supabase
+                const { error } = await _supabase
                     .from('Galeri')
                     .insert([{ post_id: postId, image_url: finalImageUrl }]);
 
@@ -367,7 +399,7 @@
             document.getElementById('commentsSection').scrollIntoView({ behavior: 'smooth' });
         });
         document.getElementById('btnOpenGallery').addEventListener('click', async () => {
-            const { data: { user } } = await supabase.auth.getUser();
+            const { data: { user } } = await _supabase.auth.getUser();
             if (!user) {
                 alert('Silakan masuk akun terlebih dahulu untuk menambahkan foto ke galeri.');
                 window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
